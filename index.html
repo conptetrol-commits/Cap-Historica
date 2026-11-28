@@ -450,12 +450,14 @@ const TT3=[["➕ Ajouter une action", "➕ Add an action", "➕ Añadir una acci
 TT3.forEach(r=>TM[r[0]]=r);
 const TT4=[["🗣️ Discussions", "🗣️ Discussions", "🗣️ Diálogos", "🗣️ 外交对话", "🗣️ Переговоры"], ["🌍 Public (toutes les nations)", "🌍 Public (all nations)", "🌍 Público (todas las naciones)", "🌍 公开（所有国家）", "🌍 Публично (все нации)"], ["Joueurs", "Players", "Jugadores", "玩家", "Игроки"], ["Nations dirigées par l'IA", "AI-run nations", "Naciones dirigidas por IA", "AI 管理的国家", "Нации под управлением ИИ"], ["Nation non jouée : l'IA parle à sa place.", "Unplayed nation: the AI speaks for it."], ["Message privé entre joueurs (masqué dans l'interface, mais enregistré dans la partie).", "Private message between players (hidden in the interface, but stored in the game)."], ["Aucun message. Lance la discussion !", "No messages yet. Start the discussion!"], ["Écris un message…", "Write a message…", "Escribe un mensaje…", "输入消息…", "Напиши сообщение…"], ["Envoyer", "Send", "Enviar", "发送", "Отправить"], ["🌐 Demander l'avis des nations", "🌐 Ask the nations' opinion", "🌐 Pedir la opinión de las naciones", "🌐 征求各国意见", "🌐 Узнать мнение наций"], ["✅ Accepter", "✅ Accept", "✅ Aceptar", "✅ 接受", "✅ Принять"], ["❌ Refuser", "❌ Refuse", "❌ Rechazar", "❌ 拒绝", "❌ Отклонить"], ["Traité conclu : {0}", "Treaty signed: {0}", "Tratado firmado: {0}", "条约已签订：{0}", "Договор заключён: {0}"], ["Coulisses diplomatiques", "Diplomatic backstage", "Entre bastidores diplomáticos", "外交幕后", "Дипломатические кулуары"]];
 TT4.forEach(r=>TM[r[0]]=r);
+const TT5=[["enregistré", "saved", "guardado", "已保存", "сохранено"], ["non enregistré", "unsaved", "sin guardar", "未保存", "не сохранено"], ["✏️ Modifier mes actions", "✏️ Edit my actions", "✏️ Editar mis acciones", "✏️ 修改我的行动", "✏️ Изменить мои действия"], ["Tu es prêt : tes actions sont verrouillées. Appuie sur « Modifier » pour les changer.", "You're ready: your actions are locked. Press “Edit” to change them."], ["Action supprimée.", "Action deleted.", "Acción eliminada.", "行动已删除。", "Действие удалено."], ["Dupliquer", "Duplicate", "Duplicar", "复制", "Дублировать"], ["Diplomatie", "Diplomacy", "Diplomacia", "外交", "Дипломатия"], ["Militaire", "Military", "Militar", "军事", "Армия"], ["Recherche", "Research", "Investigación", "研究", "Наука"], ["Culture", "Culture", "Cultura", "文化", "Культура"], ["Espionnage", "Espionage", "Espionaje", "间谍", "Шпионаж"], ["Envoyer un émissaire à … pour proposer …", "Send an envoy to … to propose …"], ["Lancer un grand programme économique : …", "Launch a major economic program: …"], ["Mobiliser et déployer l'armée vers … afin de …", "Mobilize and deploy the army to … in order to …"], ["Financer la recherche sur …", "Fund research into …"], ["Organiser un grand événement culturel ou religieux : …", "Organize a major cultural or religious event: …"], ["Envoyer des espions chez … pour découvrir …", "Send spies to … to find out …"], ["Délai par tour", "Time limit per turn", "Límite por turno", "每回合期限", "Лимит на ход"], ["Aucun", "None", "Ninguno", "无", "Нет"], ["⏳ Délai écoulé", "⏳ Time's up"], ["⏳ Délai écoulé : le tour est résolu.", "⏳ Time's up: the turn is being resolved."], ["✅ Tous les joueurs sont prêts : le tour est résolu.", "✅ All players are ready: the turn is being resolved."], ["⬇ Exporter la chronique", "⬇ Export the chronicle"], ["Message supprimé ✓", "Message deleted ✓"], ["📴 Hors ligne : tes changements seront envoyés au retour du réseau.", "📴 Offline: your changes will be sent when the network is back."], ["🌐 De retour en ligne.", "🌐 Back online."]];
+TT5.forEach(r=>TM[r[0]]=r);
 const t=(s,...a)=>{const r=TM[s];let o=LI===0||!r?s:(r[LI]||r[1]||s);a.forEach((v,i)=>o=o.split("{"+i+"}").join(v));return o};
 const LANGN=()=>LN[LI][2];
 document.documentElement.lang=LN[LI][0];
 
 const DIFF={facile:"Monde clément : les ordres des joueurs réussissent souvent, les IA sont passives.",normal:"Équilibré et plausible.",réaliste:"Conséquences réalistes (logistique, économie, opinion, rivalités) ; les plans ambitieux échouent souvent.",difficile:"Impitoyable : IA agressives et opportunistes, crises, coups d'État et guerres fréquents."};
-const VER="Cap Historica · v26.11.29";
+const VER="Cap Historica · v26.11.30";
 const DAY=864e5,MAXG=3,GL="https://generativelanguage.googleapis.com/v1beta/models";
 const PROV={
   gemini:{n:"Google Gemini · gratuit",free:1,k:"https://aistudio.google.com/apikey",def:["gemini-2.5-flash","gemini-2.5-flash-lite"]},
@@ -935,7 +937,7 @@ async function addChat(list){
 }
 function chatBubble(m){
   const mine=m.u===user.uid,pr=m.prop;
-  return `<div class="cb ${mine?"me":""} ${m.ai?"ai":""}"><div class="cbh">${flagOf(m.n)} <b>${esc(m.n)}</b>${m.re?` <span class="mut small">→ ${esc(m.re)}</span>`:""}${m.ai?` <span class="tag">IA</span>`:""}</div><div>${esc(m.t)}</div>${pr?`<div class="prop">${TICO[pr.type]||"📜"} <b>${esc(pr.type)}</b> — ${esc(pr.note||"")}${pr.s==="open"&&m.to===myN()?`<div class="row"><button class="sm" onclick="propAns('${m.id}',1)">${t("✅ Accepter")}</button><button class="ghost sm" onclick="propAns('${m.id}',0)">${t("❌ Refuser")}</button></div>`:pr.s==="yes"?` <span class="tag">✅</span>`:pr.s==="no"?` <span class="tag">❌</span>`:""}</div>`:""}</div>`;
+  return `<div class="cb ${mine?"me":""} ${m.ai?"ai":""}"><div class="cbh">${flagOf(m.n)} <b>${esc(m.n)}</b>${m.re?` <span class="mut small">→ ${esc(m.re)}</span>`:""}${m.ai?` <span class="tag">IA</span>`:""}${m.id&&(mine||G.host===user.uid)?` <button class="ghost sm" onclick="delMsg('${m.id}')" title="${t("🗑️ Supprimer")}">🗑️</button>`:""}</div><div>${esc(m.t)}</div>${pr?`<div class="prop">${TICO[pr.type]||"📜"} <b>${esc(pr.type)}</b> — ${esc(pr.note||"")}${pr.s==="open"&&m.to===myN()?`<div class="row"><button class="sm" onclick="propAns('${m.id}',1)">${t("✅ Accepter")}</button><button class="ghost sm" onclick="propAns('${m.id}',0)">${t("❌ Refuser")}</button></div>`:pr.s==="yes"?` <span class="tag">✅</span>`:pr.s==="no"?` <span class="tag">❌</span>`:""}</div>`:""}</div>`;
 }
 function chatView(){
   ls.set(seenKey(),Date.now());
@@ -994,6 +996,34 @@ window.propAns=async(mid,yes)=>{
   }catch(e){toast("⚠️ "+(e.message||e))}
 };
 
+
+/* ---------- Résolution automatique par l'hôte : tous prêts ou délai écoulé ---------- */
+const dlTxt=()=>{const ms=(G&&G.dl||0)-Date.now();return ms<=0?t("⏳ Délai écoulé"):"⏳ "+(ms>=36e5?Math.floor(ms/36e5)+" h "+Math.floor(ms%36e5/6e4)+" min":Math.max(1,Math.ceil(ms/6e4))+" min")};
+function autoCheck(now){
+  if(!G||!user||G.host!==user.uid||busy||!AI.keys[AI.prov]||D.auto===G.turn)return;
+  const lk=()=>{const L=G&&G.lock;return L&&L.turn===G.turn&&Date.now()-L.at<90000};
+  if(lk())return;
+  const pl=Object.values(G.players||{}).filter(p=>p.nation);if(!pl.length)return;
+  const allReady=pl.every(p=>p.rt===G.turn),late=!!(G.dl&&Date.now()>G.dl);
+  if(!allReady&&!late)return;
+  const tn=G.turn;D.auto=tn;
+  const go=()=>{if(G&&G.turn===tn&&!busy&&!lk()){toast(allReady?t("✅ Tous les joueurs sont prêts : le tour est résolu."):t("⏳ Délai écoulé : le tour est résolu."));resolve()}};
+  if(now)go();else setTimeout(go,4000);
+}
+window.autoCheck=autoCheck;
+setInterval(()=>{autoCheck();const e=$("#dlt");if(e&&G&&G.dl)e.textContent=dlTxt()},20000);
+const tlSel=(cur,fn)=>`<select onchange="${fn}">${[0,1,6,24,48,72].map(h=>`<option value="${h}" ${h==cur?"selected":""}>${h?h+" h":t("Aucun")}</option>`).join("")}</select>`;
+window.delMsg=async id=>{
+  if(!G||!id)return;
+  try{await runTransaction(db,async tx=>{const r=doc(db,"games",code),sn=await tx.get(r),ch=(sn.data().chat||[]),m=ch.find(x=>x.id===id);if(!m||(m.u!==user.uid&&G.host!==user.uid))throw Error("?");tx.update(r,{chat:ch.filter(x=>x.id!==id),...touch()})});toast(t("Message supprimé ✓"))}catch(e){toast("⚠️ "+(e.message||e))}
+};
+window.exportLog=()=>{
+  const md="# "+(G.name||"Cap Historica")+"\n\n"+(G.context?G.context+"\n\n":"")+(G.log||[]).map(l=>"## "+(l.date||l.year)+" — "+l.titre+"\n\n"+l.recit+"\n\n"+(l.evenements||[]).map(e=>"- "+(e.ic||"")+" **"+e.nation+"** : "+e.texte+(e.detail?" — "+e.detail:"")).join("\n")).join("\n\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));a.download="chronique-"+code+".md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+addEventListener("offline",()=>toast(t("📴 Hors ligne : tes changements seront envoyés au retour du réseau."),9000));
+addEventListener("online",()=>toast(t("🌐 De retour en ligne.")));
+
 function bar0(){$("#bar").innerHTML=`<div class="logo">${LOGO}<b>Cap Historica</b></div>`+(user?`<div><span class="chip">${esc(PSEUDO||"…")}</span> <button class="ghost" onclick="cfg()">⚙️</button> <button class="ghost" onclick="out()">⎋</button></div>`:`<div><select onchange="setLang(this.value)" style="width:auto">${LN.map((l,i)=>`<option value="${l[0]}" ${i===LI?"selected":""}>${l[1]}</option>`).join("")}</select></div>`)}
 function loginCard(){
   return `<div class="card hero">${ART.hero}<h2>${t("Dirige une nation. Réécris l'histoire.")}</h2><p class="mut">${t("Géopolitique multijoueur propulsée par l'IA : vraie carte du monde ou mondes inventés, scénarios historiques, mode éducatif, parties sauvegardées.")}</p>
@@ -1047,7 +1077,7 @@ function lobby(){
     <p><button class="big" onclick="create(1)" ${busy||!LF.edu.eps.length?"disabled":""}>${busy==="scen"?t("L'IA prépare l'époque…"):t("🚀 Commencer")}</button></p>`:""}</div>`;
   }else b=`<div class="card"><h2>${t("Paramètres")}</h2>
   <label>${t("Nom de la partie")}</label><input maxlength="40" placeholder="${esc(PSEUDO)}" value="${esc(LF.name)}" oninput="LF.name=this.value">
-  <div class="row"><div><label>${t("Joueurs max")}</label><input type="number" min="2" max="12" value="${esc(LF.max)}" oninput="LF.max=this.value"></div><div style="flex:1"><label>${t("Durée d'un tour")}</label>${stepSel(LF.step,"LF.step=+this.value")}</div></div>
+  <div class="row"><div><label>${t("Joueurs max")}</label><input type="number" min="2" max="12" value="${esc(LF.max)}" oninput="LF.max=this.value"></div><div style="flex:1"><label>${t("Durée d'un tour")}</label>${stepSel(LF.step,"LF.step=+this.value")}</div><div style="flex:1"><label>${t("Délai par tour")}</label>${tlSel(LF.tl||0,"LF.tl=+this.value")}</div></div>
   <div class="row"><div><label>${t("Année de départ")}</label><input type="number" value="${esc(LF.year)}" oninput="LF.year=this.value"></div><div style="flex:1"><label>${t("Mois")}</label><select onchange="LF.month=+this.value">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${i+1==LF.month?"selected":""}>${mon(i+1)}</option>`).join("")}</select></div></div>
   <label>${t("Difficulté")}</label><div class="seg">${Object.keys(DIFF).map(k=>`<button class="${k===LF.diff?"on":""}" onclick="LF.diff='${k}';side()">${t(k)}</button>`).join("")}</div>
   <label><input type="checkbox" ${LF.aiOthers?"checked":""} onchange="LF.aiOthers=this.checked"> ${t("Nations non jouées dirigées par l'IA")}</label></div>
@@ -1095,20 +1125,20 @@ function game(){
   }else if(TAB==="chat")b=chatView();
   else if(TAB==="learn")b=learn();
   else if(TAB==="log"){
-    b=`${notebook()}<p class="mut small">${t("Chaque paragraphe terminé arrive dans la chronique : l'hôte peut le modifier (✏️), et l'IA reprend le dernier paragraphe modifié au tour suivant.")}</p><div class="card"><h2>${t("📖 Contexte")}</h2><p class="mut">${esc(G.context)}</p></div><div class="card"><h2>${t("📜 Chronique")}</h2><div class="row"><input placeholder="🔎" value="${esc(D.lf||"")}" onchange="D.lf=this.value;side()"><label style="margin:0"><input type="checkbox" ${D.lm?"checked":""} onchange="D.lm=this.checked;side()"> ${t("Ma nation")}</label></div>${(G.log||[]).map((l,i)=>[l,i]).reverse().filter(([l])=>logOk(l)).map(([l,i])=>`${D.ed===i?editForm(l,i):`<div class="ev${i===(G.log||[]).length-1?" new":""}"><b>${esc(l.titre)}</b> <span class="mut">(${esc(l.date||l.year)}${l.edited?" ✏️":""})</span> <button class="ghost sm" onclick="cineStart(${i})">🎬</button> <button class="ghost sm" onclick="speakLog(${i})">🔊</button> <button class="ghost sm" onclick="pinLog(${i})">📌</button>${G.host===user.uid?` <button class="ghost sm" onclick="editLog(${i})">✏️</button> <button class="ghost sm" onclick="delLog(${i})">🗑️</button>`:""}<p>${esc(l.recit)}</p>`}${(l.evenements||[]).map(e=>`<span class="tag">${esc(e.ic||"")} ${esc(e.nation)} : ${esc(e.texte)}</span>`).join("")}</div>`).join("")||`<div style="text-align:center">${ART.scroll}<p class="mut">${t("Rien pour l'instant. Joue un tour pour écrire l'histoire.")}</p></div>`}</div>`;
+    b=`${notebook()}<p class="mut small">${t("Chaque paragraphe terminé arrive dans la chronique : l'hôte peut le modifier (✏️), et l'IA reprend le dernier paragraphe modifié au tour suivant.")}</p><div class="card"><h2>${t("📖 Contexte")}</h2><p class="mut">${esc(G.context)}</p></div><div class="card"><h2>${t("📜 Chronique")}</h2><button class="ghost sm" onclick="exportLog()">${t("⬇ Exporter la chronique")}</button><div class="row"><input placeholder="🔎" value="${esc(D.lf||"")}" onchange="D.lf=this.value;side()"><label style="margin:0"><input type="checkbox" ${D.lm?"checked":""} onchange="D.lm=this.checked;side()"> ${t("Ma nation")}</label></div>${(G.log||[]).map((l,i)=>[l,i]).reverse().filter(([l])=>logOk(l)).map(([l,i])=>`${D.ed===i?editForm(l,i):`<div class="ev${i===(G.log||[]).length-1?" new":""}"><b>${esc(l.titre)}</b> <span class="mut">(${esc(l.date||l.year)}${l.edited?" ✏️":""})</span> <button class="ghost sm" onclick="cineStart(${i})">🎬</button> <button class="ghost sm" onclick="speakLog(${i})">🔊</button> <button class="ghost sm" onclick="pinLog(${i})">📌</button>${G.host===user.uid?` <button class="ghost sm" onclick="editLog(${i})">✏️</button> <button class="ghost sm" onclick="delLog(${i})">🗑️</button>`:""}<p>${esc(l.recit)}</p>`}${(l.evenements||[]).map(e=>`<span class="tag">${esc(e.ic||"")} ${esc(e.nation)} : ${esc(e.texte)}</span>`).join("")}</div>`).join("")||`<div style="text-align:center">${ART.scroll}<p class="mut">${t("Rien pour l'instant. Joue un tour pour écrire l'histoire.")}</p></div>`}</div>`;
   }else{
     b=`<div class="card"><h2>${t("👥 Joueurs")} (${P.length}/${G.maxPlayers||8})</h2>${P.map(([id,p])=>`<div class="row"><span><span>${p.seen&&Date.now()-p.seen<100000?"🟢":"⚪"}</span> <span class="sw" style="background:${p.nation?colorOf(own(p.nation)):"#555"}"></span>${esc(p.name)} — ${esc(p.nation||"…")} ${p.nation?(p.rt===G.turn?"✅":"⏳"):""}${id===G.host?" 👑":""}${G.edu?` · ${p.sc||0} ⭐`:""}${id===user.uid?" ("+t("toi")+")":""}</span>${host&&id!==user.uid?`<button class="ghost" data-id="${esc(id)}" onclick="kick(this.dataset.id)">${t("Exclure")}</button>`:""}</div>`).join("")}</div>
     ${(G.trt||[]).length?`<div class="card"><h2>${t("Diplomatie")}</h2>${G.trt.map(x=>`<div>${({alliance:"🤝",guerre:"⚔️",paix:"🕊️",embargo:"🚫",commerce:"💱"})[x.type]||"•"} <b>${esc(x.a)}</b> ↔ <b>${esc(x.b)}</b> <span class="mut">${esc(x.note)}</span></div>`).join("")}</div>`:""}
     <div class="card"><h2>🔗</h2><p class="mut">${t("Code de la partie")} : <b>${esc(code)}</b></p><div class="row"><button onclick="copyLink()">${t("📋 Copier le lien")}</button><button class="ghost" onclick="exportG()">${t("💾 Exporter")}</button><button class="ghost" onclick="leaveG()">${t("Quitter")}</button>${host?`<button class="ghost" onclick="delG()">${t("🗑️ Supprimer")}</button>`:""}</div></div>
     ${host?`<div class="card"><h2>${t("Paramètres")}</h2><label>${t("Nom de la partie")}</label><input maxlength="40" value="${esc(G.name||"")}" onchange="setParam('name',this.value)">
-    <div class="row"><div><label>${t("Joueurs max")}</label><input type="number" min="2" max="12" value="${esc(G.maxPlayers||8)}" onchange="setParam('maxPlayers',this.value)"></div><div style="flex:1"><label>${t("Durée d'un tour")}</label>${stepSel(G.step||12,"setParam('step',this.value)")}</div></div>
+    <div class="row"><div><label>${t("Joueurs max")}</label><input type="number" min="2" max="12" value="${esc(G.maxPlayers||8)}" onchange="setParam('maxPlayers',this.value)"></div><div style="flex:1"><label>${t("Durée d'un tour")}</label>${stepSel(G.step||12,"setParam('step',this.value)")}</div><div style="flex:1"><label>${t("Délai par tour")}</label>${tlSel(G.tl||0,"setParam('tl',this.value)")}</div></div>
     <label>${t("Difficulté")}</label><select onchange="setParam('diff',this.value)">${Object.keys(DIFF).map(k=>`<option value="${k}" ${k===G.diff?"selected":""}>${t(k)}</option>`).join("")}</select>
     <label><input type="checkbox" ${G.aiOthers!==false?"checked":""} onchange="setParam('aiOthers',this.checked)"> ${t("Nations non jouées dirigées par l'IA")}</label>
     <label><input type="checkbox" ${G.locked?"checked":""} onchange="setParam('locked',this.checked)"> ${t("Fermer la partie aux nouveaux joueurs")}</label></div>`:""}`;
   }
   const TB=[["play",t("🎮 Jouer")],["adv",t("🧠 Conseiller")],["chat",t("🗣️ Discussions")+(unreadN()?" ("+unreadN()+")":"")],...(G.edu?[["learn",t("🎓 Apprendre")]]:[]),["log",t("📜 Chronique")],["ppl",t("👥 Joueurs")]];
   return `${idle>=7?`<div class="warn">${t("⚠️ Inactive depuis {0} jours. Sans activité, elle sera supprimée automatiquement après 14 jours. Veux-tu la garder ?",idle)} <button class="ghost" onclick="keepG()">${t("Garder")}</button></div>`:""}
-  <div class="card head"><span class="era">${eraIcon(G.year)}</span><b>${esc(G.name||"…")}</b>${G.edu?" 🎓":""}<span>· ${esc(dateStr(G))} · ${t("Tour")} ${esc(G.turn)}</span><span class="tag">${t(G.diff)}</span><span class="tag">⏱ ${stepLbl(G.step||12)}</span></div>
+  <div class="card head"><span class="era">${eraIcon(G.year)}</span><b>${esc(G.name||"…")}</b>${G.edu?" 🎓":""}<span>· ${esc(dateStr(G))} · ${t("Tour")} ${esc(G.turn)}</span><span class="tag">${t(G.diff)}</span><span class="tag">⏱ ${stepLbl(G.step||12)}</span>${G.dl?`<span class="tag" id="dlt">${dlTxt()}</span>`:""}</div>
   <div class="tabs">${TB.map(([k,l])=>`<button class="${TAB===k?"on":""}" onclick="tab('${k}')">${l}</button>`).join("")}</div>`+b;
 }
 
@@ -1250,7 +1280,7 @@ window.create=async edu=>{
   try{
     const b=writeBatch(db);
     b.set(doc(db,"users",user.uid),{games:arrayUnion(c),seen:Date.now()},{merge:true});
-    b.set(doc(db,"games",c),{sv:3,host:user.uid,name:(name||t("Partie de {0}",PSEUDO)).slice(0,40),maxPlayers:edu?12:Math.max(2,Math.min(12,Math.trunc(+LF.max)||6)),step:+LF.step||12,aiOthers:LF.aiOthers!==false,locked:false,diff:edu?"normal":LF.diff,year,month,turn:1,context:(ctx||"Monde réel.").slice(0,2000),ownersJson:JSON.stringify(LF.owners||{}),mapJson:!edu&&LF.ai?JSON.stringify(MAPDATA):"",viewJson:LF.view?JSON.stringify(LF.view):"",edu:eduD||null,lang:LI,log:[],orders:{},players:{[user.uid]:{name:PSEUDO,nation:"",dev:DEV,rt:0,sc:0}},created:Date.now(),...touch()});
+    b.set(doc(db,"games",c),{sv:3,host:user.uid,name:(name||t("Partie de {0}",PSEUDO)).slice(0,40),maxPlayers:edu?12:Math.max(2,Math.min(12,Math.trunc(+LF.max)||6)),step:+LF.step||12,tl:+LF.tl||0,dl:+LF.tl?Date.now()+LF.tl*36e5:0,aiOthers:LF.aiOthers!==false,locked:false,diff:edu?"normal":LF.diff,year,month,turn:1,context:(ctx||"Monde réel.").slice(0,2000),ownersJson:JSON.stringify(LF.owners||{}),mapJson:!edu&&LF.ai?JSON.stringify(MAPDATA):"",viewJson:LF.view?JSON.stringify(LF.view):"",edu:eduD||null,lang:LI,log:[],orders:{},players:{[user.uid]:{name:PSEUDO,nation:"",dev:DEV,rt:0,sc:0}},created:Date.now(),...touch()});
     await b.commit();LF.owners=null;TAB="play";await loadMine();watch(c);
   }catch(e){say(e.code==="permission-denied"?t("Refusé : limite de parties atteinte ou règles Firebase pas à jour."):"⚠️ "+(e.code||e.message))}
 };
@@ -1280,7 +1310,7 @@ function watch(c){
     if(!(G.players||{})[user.uid]){stop();loadMine();return say(t("Tu n'es plus dans cette partie."))}
     const mj=G.mapJson||"";
     if(mj!==curMJ){curMJ=mj;MAPDATA=mj?J(mj,null):null;drawMap()}else{const sg=(G.ownersJson||"")+"|"+Object.values(G.players||{}).map(p=>p.nation).join(",");if(sg!==psig){psig=sg;colorMap()}drawEv()}
-    const n=(G.log||[]).length;if(lastLog>=0&&n>lastLog)cineStart(n-1);lastLog=n;
+    const n=(G.log||[]).length;if(lastLog>=0&&n>lastLog)cineStart(n-1);lastLog=n;autoCheck();
     const a=document.activeElement;if(!a||!["TEXTAREA","INPUT","SELECT"].includes(a.tagName))side();
   },e=>{stop();say("⚠️ "+e.code)});
 }
@@ -1298,8 +1328,8 @@ window.delG=async c=>{
 };
 window.setParam=async(k,v)=>{
   if(!G||G.host!==user.uid)return;
-  const val=k==="step"?Math.max(1,+v||12):k==="maxPlayers"?Math.max(2,Math.min(12,+v||6)):k==="locked"||k==="aiOthers"?!!v:String(v).slice(0,40);
-  try{await updateDoc(doc(db,"games",code),{[k]:val,...touch()})}catch(e){say("⚠️ "+e.code)}
+  const val=k==="tl"?Math.max(0,+v||0):k==="step"?Math.max(1,+v||12):k==="maxPlayers"?Math.max(2,Math.min(12,+v||6)):k==="locked"||k==="aiOthers"?!!v:String(v).slice(0,40);
+  try{await updateDoc(doc(db,"games",code),{[k]:val,...(k==="tl"?{dl:val?Date.now()+val*36e5:0}:{}),...touch()})}catch(e){say("⚠️ "+e.code)}
 };
 window.kick=async id=>{if(!G||G.host!==user.uid||id===user.uid)return;try{await updateDoc(doc(db,"games",code),{[`players.${id}`]:deleteField(),[`orders.${id}`]:deleteField(),...touch()})}catch(e){say("⚠️ "+e.code)}};
 async function pick(n){
@@ -1310,16 +1340,38 @@ async function pick(n){
 }
 window.pickSel=n=>n&&pick(n);
 const DELIM="\n¶\n";
-function acts(){if(D.acts)return D.acts;const od=(G&&G.orders&&G.orders[user.uid])||"",a=String(od).split(DELIM).filter(x=>x.trim());return a.length?a:[""]}
-const orderTxt=()=>acts().map(x=>x.trim()).filter(Boolean).join(DELIM).slice(0,3000);
-window.actSet=(i,v)=>{const a=acts();a[i]=v;D.acts=a};
-window.actAdd=()=>{const a=acts();if(a.length<8){a.push("");D.acts=a;side()}};
-window.actDel=i=>{const a=acts();a.splice(i,1);D.acts=a.length?a:[""];window.saveO();side()};
-function actsHtml(){
-  const a=acts(),ph=G.edu?t("Tu peux aussi tenter des actions hors programme : l'IA les compare à la vraie histoire."):t("Que fait ton gouvernement pendant ce tour ?");
-  return a.map((x,i)=>`<div class="act"><div class="row"><b>${t("Action {0}",i+1)}</b><span style="flex:1"></span><button class="ghost sm" onclick="saveO()" title="${t("💾 Enregistrer")}">💾</button><button class="ghost sm" onclick="actDel(${i})" title="${t("🗑️ Supprimer")}">🗑️</button></div><textarea oninput="actSet(${i},this.value)" placeholder="${esc(ph)}" style="min-height:70px">${esc(x)}</textarea></div>`).join("")+(a.length<8?`<button class="ghost" onclick="actAdd()">${t("➕ Ajouter une action")}</button>`:"")+`<p class="mut small">${t("Chaque action sera détaillée séparément dans la chronique et dans la lecture pas à pas du tour.")}</p>`;
+const TPLS=[["🤝","Diplomatie","Envoyer un émissaire à … pour proposer …"],["💰","Économie","Lancer un grand programme économique : …"],["⚔️","Militaire","Mobiliser et déployer l'armée vers … afin de …"],["🔬","Recherche","Financer la recherche sur …"],["🎭","Culture","Organiser un grand événement culturel ou religieux : …"],["🕵️","Espionnage","Envoyer des espions chez … pour découvrir …"]];
+const srvOrders=()=>String((G&&G.orders&&G.orders[user.uid])||"");
+const draftKey=()=>"ac:"+code+":"+(G?G.turn:0);
+function acts(){
+  if(D.acts)return D.acts;
+  const sv=srvOrders().split(DELIM).filter(x=>x.trim());
+  if(sv.length)return sv;
+  const dr=J(ls.get(draftKey()),null);
+  return Array.isArray(dr)&&dr.length?dr:[""];
 }
-window.saveO=async()=>{try{await updateDoc(doc(db,"games",code),{[`orders.${user.uid}`]:orderTxt(),...touch()});D.d=undefined;say(t("Ordres enregistrés ✓"))}catch(e){say("⚠️ "+e.code)}};
+const orderTxt=()=>acts().map(x=>x.trim()).filter(Boolean).join(DELIM).slice(0,3000);
+const dirty=()=>orderTxt()!==srvOrders();
+const stLbl=()=>dirty()?"● "+t("non enregistré"):"💾 "+t("enregistré");
+function actPersist(){ls.set(draftKey(),JSON.stringify(acts()))}
+function actAuto(){clearTimeout(D.at);D.at=setTimeout(()=>{if(G&&me()&&me().nation&&me().rt!==G.turn&&dirty())window.saveO(true)},1800)}
+window.actSet=(i,v)=>{const a=acts().slice();a[i]=v;D.acts=a;actPersist();actAuto();const st=$("#acst");if(st)st.textContent=stLbl()};
+window.actAdd=txt=>{const a=acts().slice();if(a.length>=8)return;if(txt&&!String(a[a.length-1]).trim())a[a.length-1]=txt;else a.push(txt||"");D.acts=a;actPersist();side()};
+window.actTpl=k=>window.actAdd(t(TPLS[k][2]));
+window.actDel=i=>{const a=acts().slice();D.undo={i,x:a[i]};a.splice(i,1);D.acts=a.length?a:[""];actPersist();clearTimeout(D.ut);D.ut=setTimeout(()=>{D.undo=null;side()},9000);window.saveO(true);side()};
+window.actUndo=()=>{if(!D.undo)return;const a=acts().slice();a.splice(Math.min(D.undo.i,a.length),0,D.undo.x);D.acts=a;D.undo=null;actPersist();window.saveO(true);side()};
+window.actMove=(i,d)=>{const a=acts().slice(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];D.acts=a;actPersist();actAuto();side()};
+window.actDup=i=>{const a=acts().slice();if(a.length>=8)return;a.splice(i+1,0,a[i]);D.acts=a;actPersist();actAuto();side()};
+function actsHtml(){
+  const a=acts(),m=me(),ph=G.edu?t("Tu peux aussi tenter des actions hors programme : l'IA les compare à la vraie histoire."):t("Que fait ton gouvernement pendant ce tour ?");
+  if(m&&m.rt===G.turn)return `<div class="warn">${t("Tu es prêt : tes actions sont verrouillées. Appuie sur « Modifier » pour les changer.")}</div>`+a.filter(x=>x.trim()).map((x,i)=>`<div class="act"><b>${t("Action {0}",i+1)}</b><div style="white-space:pre-wrap">${esc(x)}</div></div>`).join("")+`<button class="ghost" onclick="rdy(0)">${t("✏️ Modifier mes actions")}</button>`;
+  const tot=a.reduce((n,x)=>n+x.length,0);
+  return `<div class="row"><span id="acst" class="tag">${stLbl()}</span><span class="mut small">${tot}/3000</span></div>`+
+  a.map((x,i)=>`<div class="act"><div class="row"><b>${t("Action {0}",i+1)}</b><span style="flex:1"></span><button class="ghost sm" onclick="actMove(${i},-1)" ${i?"":"disabled"} title="↑">▲</button><button class="ghost sm" onclick="actMove(${i},1)" ${i<a.length-1?"":"disabled"} title="↓">▼</button><button class="ghost sm" onclick="actDup(${i})" title="${t("Dupliquer")}">⧉</button><button class="ghost sm" onclick="saveO()" title="${t("💾 Enregistrer")}">💾</button><button class="ghost sm" onclick="actDel(${i})" title="${t("🗑️ Supprimer")}">🗑️</button></div><textarea oninput="actSet(${i},this.value)" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter')rdy(1)" placeholder="${esc(ph)}" style="min-height:70px">${esc(x)}</textarea></div>`).join("")+
+  (D.undo?`<div class="warn row"><span>${t("Action supprimée.")}</span><button class="ghost sm" onclick="actUndo()">↩️ ${t("Annuler")}</button></div>`:"")+
+  `<div class="row">${a.length<8?`<button class="ghost" onclick="actAdd()">${t("➕ Ajouter une action")}</button>`:""}</div><div>${TPLS.map((q,k)=>`<span class="chip" style="cursor:pointer" onclick="actTpl(${k})">${q[0]} ${t(q[1])}</span>`).join("")}</div><p class="mut small">${t("Chaque action sera détaillée séparément dans la chronique et dans la lecture pas à pas du tour.")}</p>`;
+}
+window.saveO=async silent=>{try{await updateDoc(doc(db,"games",code),{[`orders.${user.uid}`]:orderTxt(),...touch()});D.d=undefined;const st=$("#acst");if(st)st.textContent=stLbl();if(silent!==true){toast(t("Ordres enregistrés ✓"));side()}}catch(e){if(silent!==true)say("⚠️ "+(e.code||e.message))}};
 window.rdy=async v=>{
   const m=me();if(!m||!m.nation||busy)return;
   try{
@@ -1375,7 +1427,7 @@ Simule les ${step} prochains mois. Réponds UNIQUEMENT en JSON : {"titre":"","re
     await runTransaction(db,async tx=>{
       const s=await tx.get(ref);if(!s.exists()||s.data().turn!==turn)throw Error(t("Ce tour a déjà été résolu par un autre joueur."));
       const d=s.data(),mm=(d.month||1)-1+(d.step||12),yy=d.year+Math.floor(mm/12),entry={titre:S(r.titre||"…",120),recit:S(r.recit,1500),year:d.year,date:dateStr(d),evenements:evs,chg:chg,disc:disc,lg:LI};if(edu)entry.edu=edu;
-      tx.update(ref,{year:yy,month:mm%12+1,turn:turn+1,orders:{},ownersJson:JSON.stringify(w),lock:deleteField(),chat:[...(d.chat||[]),...disc.map((x,k)=>({u:"ai",n:x.de,to:"*",re:x.a&&x.a!=="tous"?x.a:"",t:x.t,ts:Date.now()+k,ai:1}))].slice(-120),...(mem?{mem}:{}),...(r.traites?{trt}:{}),...touch(),log:[...(d.log||[]),entry].slice(-30)});
+      tx.update(ref,{dl:d.tl?Date.now()+d.tl*36e5:0,year:yy,month:mm%12+1,turn:turn+1,orders:{},ownersJson:JSON.stringify(w),lock:deleteField(),chat:[...(d.chat||[]),...disc.map((x,k)=>({id:"d"+Date.now().toString(36)+k,u:"ai",n:x.de,to:"*",re:x.a&&x.a!=="tous"?x.a:"",t:x.t,ts:Date.now()+k,ai:1}))].slice(-120),...(mem?{mem}:{}),...(r.traites?{trt}:{}),...touch(),log:[...(d.log||[]),entry].slice(-30)});
     });
     D.d=undefined;TAB=G.edu?"learn":"log";
   }catch(e){toast("⚠️ "+(e.message||"Erreur"),10000);try{await updateDoc(doc(db,"games",code),{lock:deleteField()})}catch{}}
