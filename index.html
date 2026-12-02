@@ -61,15 +61,11 @@ a{color:var(--hi)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14px;margin:8px 0}.kv span:nth-child(odd){color:var(--mu)}
 .q{border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;background:var(--p2)}.q button{display:block;width:100%;text-align:left;margin:5px 0}
 .ok{outline:2px solid #34d399}.ko{outline:2px solid #f87171}
-#mapbox.fs{position:fixed!important;inset:0;top:0!important;z-index:3000;border-radius:0;border:0}
-#mapbox.fs #lmap,#mapbox.fs #cmap{aspect-ratio:auto;height:100vh;height:100dvh}
 ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:9px}
 
 [data-th=forest]{--bg:#07140e;--bg2:#12352a;--p:#0e2219;--p2:#17382a;--bd:#2d6b4f;--tx:#e6f4ea;--mu:#8fbfa4;--ac:#a3e635;--ac2:#65a30d;--hi:#fbbf24;--on:#0b1a05;--sea:#0a2a22}
 [data-th=ruby]{--bg:#14070b;--bg2:#3a1020;--p:#240d15;--p2:#38141f;--bd:#7a2a42;--tx:#fbe9ee;--mu:#c9929f;--ac:#fb7185;--ac2:#e11d48;--hi:#fbbf24;--on:#200509;--sea:#2a0c18}
-[data-th=desert]{--bg:#f6ead2;--bg2:#ecd3a0;--p:#fbf3df;--p2:#f3e2bd;--bd:#d6b57a;--tx:#3b2a12;--mu:#8a6d3b;--ac:#c2410c;--ac2:#9a3412;--hi:#0d9488;--on:#fff7ed;--sea:#c7e2e8}
 [data-th=cyber]{--bg:#05030f;--bg2:#1a0b3d;--p:#0d0a22;--p2:#181338;--bd:#4c2fb8;--tx:#e8f0ff;--mu:#8f9be0;--ac:#22d3ee;--ac2:#0891b2;--hi:#f0abfc;--on:#02131a;--sea:#090a2a}
-[data-th=aurora]{--bg:#eef6ff;--bg2:#d9ecff;--p:#ffffff;--p2:#e6f1fb;--bd:#b6d3ee;--tx:#12233a;--mu:#5b7694;--ac:#7c3aed;--ac2:#5b21b6;--hi:#06b6d4;--on:#ffffff;--sea:#bfe3f5}
 [data-th=ice]{--bg:#0a1822;--bg2:#1d4b66;--p:#11273a;--p2:#1b3b54;--bd:#4aa3c7;--tx:#eaf8ff;--mu:#9cc7dc;--ac:#7dd3fc;--ac2:#0ea5e9;--hi:#a7f3d0;--on:#04202f;--sea:#0c3550}
 [data-th=royal]{--bg:#100a1f;--bg2:#2a1a4e;--p:#1a1230;--p2:#271a48;--bd:#6d4fb3;--tx:#f5efff;--mu:#b9a6e0;--ac:#fbbf24;--ac2:#d97706;--hi:#f472b6;--on:#1f1303;--sea:#1a1040}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -105,70 +101,50 @@ ol.tuto{padding-left:20px;margin:6px 0}ol.tuto li{margin:7px 0}
 [data-th=parch] body{font-family:"IM Fell English",Georgia,serif;font-size:17px;background:radial-gradient(900px 500px at 50% -10%,#fff7e0,transparent),repeating-linear-gradient(0deg,#0000 0 3px,#8a6d3b10 3px 4px),var(--bg)}
 [data-th=parch] h1,[data-th=parch] h2,[data-th=parch] .logo b{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:.2px}
 [data-th=parch] h2::first-letter{font-size:1.5em}
-[data-th=parch] .card{border:3px double #8a6d3b;border-radius:3px;background:linear-gradient(180deg,#fbf4e1,#f4e8cb);box-shadow:3px 4px 0 #8a6d3b33}
-[data-th=parch] button{border-radius:2px;background:#6b3f12;color:#fff4dc;box-shadow:2px 2px 0 #0003;text-transform:none;font-family:inherit;border:1px solid #3d230a}
+[data-th=parch] .card{border:3px double #8a6d3b;background:linear-gradient(180deg,#fbf4e1,#f4e8cb);box-shadow:3px 4px 0 #8a6d3b33}
+[data-th=parch] button{background:#6b3f12;color:#fff4dc;box-shadow:2px 2px 0 #0003;text-transform:none;font-family:inherit;border:1px solid #3d230a}
 [data-th=parch] button.ghost{background:#efe2c3;color:#3d230a;border:1px solid #8a6d3b}
-[data-th=parch] input,[data-th=parch] select,[data-th=parch] textarea{border-radius:2px;background:#fffaf0;border:1px solid #8a6d3b;font-family:inherit}
-[data-th=parch] #mapbox{border:4px double #6b3f12;border-radius:4px}
-[data-th=parch] .leaflet-tile-pane{filter:sepia(.55) contrast(.95) saturate(.85)}
+[data-th=parch] input,[data-th=parch] select,[data-th=parch] textarea{background:#fffaf0;border:1px solid #8a6d3b;font-family:inherit}
+[data-th=parch] #mapbox{border:4px double #6b3f12;}
 [data-th=parch] #bar{background:#f2e6c9ee;border-bottom:3px double #8a6d3b}
 [data-th=night] body{background:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff,transparent),radial-gradient(2px 2px at 46% 70%,#fff9,transparent),radial-gradient(1.5px 1.5px at 90% 62%,#fff,transparent),radial-gradient(1px 1px at 30% 40%,#fff,transparent),radial-gradient(1000px 520px at 15% -8%,var(--bg2),transparent),var(--bg)}
 [data-th=night] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 20%,#fffc,transparent),radial-gradient(2px 2px at 85% 80%,#fff,transparent),radial-gradient(1px 1px at 40% 85%,#fff,transparent);animation:twinkle 4s ease-in-out infinite}
-[data-th=night] .card{border-radius:22px;background:linear-gradient(160deg,#2a2150cc,#1a1630cc);backdrop-filter:blur(8px);box-shadow:0 0 0 1px #8b5cf655,0 10px 40px #8b5cf622}
-[data-th=night] button{border-radius:999px;box-shadow:0 0 18px #8b5cf655}
-[data-th=night] #mapbox{border-radius:26px;box-shadow:0 0 40px #8b5cf644}
-[data-th=night] .leaflet-tile-pane{filter:hue-rotate(235deg) saturate(.75) brightness(.92)}
+[data-th=night] .card{background:linear-gradient(160deg,#2a2150cc,#1a1630cc);backdrop-filter:blur(8px);box-shadow:0 0 0 1px #8b5cf655,0 10px 40px #8b5cf622}
+[data-th=night] button{box-shadow:0 0 18px #8b5cf655}
+[data-th=night] #mapbox{box-shadow:0 0 40px #8b5cf644}
 [data-th=forest] body{font-family:Quicksand,system-ui,sans-serif;background:radial-gradient(circle at 15% 12%,#1f5a3f55 0 120px,transparent 121px),radial-gradient(circle at 88% 78%,#2d6b4f44 0 160px,transparent 161px),radial-gradient(circle at 60% 40%,#a3e63510 0 90px,transparent 91px),var(--bg)}
 [data-th=forest] h1,[data-th=forest] h2,[data-th=forest] .logo b{font-family:Quicksand,sans-serif;font-weight:700}
-[data-th=forest] .card{border-radius:28px 28px 28px 8px;border:2px solid #2d6b4f;background:linear-gradient(180deg,#17382a,#0e2219)}
-[data-th=forest] button{border-radius:999px 999px 999px 8px}
-[data-th=forest] #mapbox{border-radius:34px 34px 34px 10px;border:3px solid #2d6b4f}
-[data-th=forest] .leaflet-tile-pane{filter:hue-rotate(78deg) saturate(.8) brightness(.95)}
+[data-th=forest] .card{border:2px solid #2d6b4f;background:linear-gradient(180deg,#17382a,#0e2219)}
+[data-th=forest] button{}
+[data-th=forest] #mapbox{border:3px solid #2d6b4f}
 [data-th=ruby] body{font-family:"Playfair Display",Georgia,serif;font-size:16px;background:radial-gradient(1000px 520px at 50% -20%,#5a1530,transparent),repeating-linear-gradient(45deg,#0000 0 14px,#ffffff05 14px 15px),var(--bg)}
 [data-th=ruby] h1,[data-th=ruby] h2,[data-th=ruby] .logo b{font-family:"Playfair Display",serif;font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-size:15px}
-[data-th=ruby] .card{border-radius:2px;border:1px solid #fbbf2466;background:linear-gradient(180deg,#2c0f1a,#1b0910);box-shadow:inset 0 0 0 4px #14070b,inset 0 0 0 5px #fbbf2433}
-[data-th=ruby] button{border-radius:0;background:transparent;color:#fbbf24;border:1px solid #fbbf24;box-shadow:none;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+[data-th=ruby] .card{border:1px solid #fbbf2466;background:linear-gradient(180deg,#2c0f1a,#1b0910);box-shadow:inset 0 0 0 4px #14070b,inset 0 0 0 5px #fbbf2433}
+[data-th=ruby] button{background:transparent;color:#fbbf24;border:1px solid #fbbf24;box-shadow:none;text-transform:uppercase;letter-spacing:1px;font-size:13px}
 [data-th=ruby] button:hover{background:#fbbf24;color:#2a0c18}
 [data-th=ruby] button.ghost{border-color:#fb718588;color:#fbe9ee}
 [data-th=ruby] .tabs button.on,[data-th=ruby] .seg button.on{background:#fbbf24;color:#2a0c18}
-[data-th=ruby] #mapbox{border-radius:0;border:1px solid #fbbf24}
-[data-th=ruby] .leaflet-tile-pane{filter:hue-rotate(-38deg) saturate(1.15) brightness(.88)}
-[data-th=desert] body{font-family:Marcellus,Georgia,serif;background:radial-gradient(900px 420px at 80% -10%,#ffd98a,transparent),linear-gradient(180deg,#f6ead2,#efd9a7 60%,#e7c486)}
-[data-th=desert] h1,[data-th=desert] h2,[data-th=desert] .logo b{font-family:Marcellus,serif;font-weight:400;letter-spacing:1.4px;text-transform:uppercase;font-size:15px}
-[data-th=desert] .card{border-radius:6px 26px 6px 26px;border:2px solid #c2410c55;background:linear-gradient(180deg,#fff8e8,#f6e7c4);box-shadow:5px 6px 0 #c2410c22}
-[data-th=desert] button{border-radius:6px 18px 6px 18px;background:linear-gradient(135deg,#c2410c,#ea580c)}
-[data-th=desert] #mapbox{border-radius:8px 34px 8px 34px;border:3px solid #c2410c88}
-[data-th=desert] .leaflet-tile-pane{filter:sepia(.75) saturate(1.4) hue-rotate(-12deg) brightness(1.02)}
+[data-th=ruby] #mapbox{border:1px solid #fbbf24}
 [data-th=cyber] body{font-family:Rajdhani,system-ui,sans-serif;font-size:17px;letter-spacing:.3px}
 [data-th=cyber] body::after{content:"";position:fixed;inset:0;z-index:5500;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#22d3ee08 2px 3px);animation:scan 8s linear infinite}
 [data-th=cyber] h1,[data-th=cyber] h2,[data-th=cyber] .logo b{font-family:Orbitron,sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:14px}
-[data-th=cyber] .card{border-radius:0;border:1px solid #22d3ee;background:linear-gradient(180deg,#120d2e,#0a0820);box-shadow:0 0 0 1px #f0abfc44,0 0 22px #22d3ee33,inset 0 0 30px #4c2fb822}
-[data-th=cyber] button{border-radius:0;background:#22d3ee;color:#02131a;box-shadow:0 0 16px #22d3ee88;text-transform:uppercase;letter-spacing:1px;font-family:Orbitron,sans-serif;font-size:12px}
+[data-th=cyber] .card{border:1px solid #22d3ee;background:linear-gradient(180deg,#120d2e,#0a0820);box-shadow:0 0 0 1px #f0abfc44,0 0 22px #22d3ee33,inset 0 0 30px #4c2fb822}
+[data-th=cyber] button{background:#22d3ee;color:#02131a;box-shadow:0 0 16px #22d3ee88;text-transform:uppercase;letter-spacing:1px;font-family:Orbitron,sans-serif;font-size:12px}
 [data-th=cyber] button.ghost{background:transparent;color:#22d3ee;border:1px solid #22d3ee;box-shadow:none}
-[data-th=cyber] input,[data-th=cyber] select,[data-th=cyber] textarea{border-radius:0;border:1px solid #4c2fb8;background:#0a0820}
-[data-th=cyber] #mapbox{border-radius:0;border:1px solid #22d3ee;box-shadow:0 0 36px #22d3ee44}
-[data-th=cyber] .leaflet-tile-pane{filter:hue-rotate(250deg) saturate(1.9) contrast(1.15) brightness(.82)}
-[data-th=aurora] body{font-family:Quicksand,system-ui,sans-serif;background:linear-gradient(120deg,#c7f0ff,#e4d4ff,#ffd9f0,#c7f0ff);background-size:300% 300%;animation:aur 14s ease-in-out infinite}
-[data-th=aurora] h1,[data-th=aurora] h2,[data-th=aurora] .logo b{font-family:Quicksand,sans-serif;font-weight:700}
-[data-th=aurora] .card{border-radius:26px;background:#ffffffaa;backdrop-filter:blur(14px);border:1px solid #ffffffcc;box-shadow:0 10px 40px #7c3aed22}
-[data-th=aurora] button{border-radius:999px;background:linear-gradient(135deg,#7c3aed,#06b6d4)}
-[data-th=aurora] #mapbox{border-radius:30px;border:2px solid #ffffffcc;box-shadow:0 14px 50px #7c3aed33}
-[data-th=aurora] .leaflet-tile-pane{filter:hue-rotate(22deg) saturate(.9) brightness(1.05)}
-[data-th=aurora] #bar{background:#ffffffaa}
+[data-th=cyber] input,[data-th=cyber] select,[data-th=cyber] textarea{border:1px solid #4c2fb8;background:#0a0820}
+[data-th=cyber] #mapbox{border:1px solid #22d3ee;box-shadow:0 0 36px #22d3ee44}
 [data-th=ice] body{font-family:Rajdhani,system-ui,sans-serif;font-size:17px}
 [data-th=ice] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(3px 3px at 10% 0,#fff,transparent),radial-gradient(2px 2px at 35% 0,#fffc,transparent),radial-gradient(3px 3px at 60% 0,#fff,transparent),radial-gradient(2px 2px at 85% 0,#fffc,transparent);background-size:100% 400px;animation:snow 9s linear infinite}
 [data-th=ice] h1,[data-th=ice] h2,[data-th=ice] .logo b{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-[data-th=ice] .card{border-radius:14px;background:#ffffff0f;backdrop-filter:blur(16px) saturate(1.3);border:1px solid #ffffff3a;box-shadow:inset 0 1px 0 #ffffff44,0 8px 30px #0006}
-[data-th=ice] button{border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#7dd3fc)}
-[data-th=ice] #mapbox{border-radius:16px;border:1px solid #ffffff55}
-[data-th=ice] .leaflet-tile-pane{filter:hue-rotate(15deg) saturate(.75) brightness(1.12)}
+[data-th=ice] .card{background:#ffffff0f;backdrop-filter:blur(16px) saturate(1.3);border:1px solid #ffffff3a;box-shadow:inset 0 1px 0 #ffffff44,0 8px 30px #0006}
+[data-th=ice] button{background:linear-gradient(135deg,#0ea5e9,#7dd3fc)}
+[data-th=ice] #mapbox{border:1px solid #ffffff55}
 [data-th=royal] body{font-family:"Playfair Display",Georgia,serif;background:radial-gradient(900px 480px at 50% -10%,#3b2470,transparent),var(--bg)}
 [data-th=royal] h1,[data-th=royal] h2,[data-th=royal] .logo b{font-family:"Playfair Display",serif;font-weight:800;letter-spacing:.6px}
 [data-th=royal] h2::after{content:"❖";display:block;font-size:11px;color:#fbbf24aa;letter-spacing:6px;margin-top:2px}
-[data-th=royal] .card{border-radius:8px;border:2px solid #fbbf24;background:linear-gradient(180deg,#2a1a4e,#1a1230);box-shadow:inset 0 0 0 4px #1a1230,inset 0 0 0 5px #fbbf2466,0 10px 30px #0008}
-[data-th=royal] button{border-radius:4px;background:linear-gradient(180deg,#fcd34d,#d97706);box-shadow:0 2px 0 #7c4a03}
-[data-th=royal] #mapbox{border-radius:10px;border:3px double #fbbf24}
-[data-th=royal] .leaflet-tile-pane{filter:hue-rotate(-28deg) saturate(1.1) brightness(.9)}
+[data-th=royal] .card{border:2px solid #fbbf24;background:linear-gradient(180deg,#2a1a4e,#1a1230);box-shadow:inset 0 0 0 4px #1a1230,inset 0 0 0 5px #fbbf2466,0 10px 30px #0008}
+[data-th=royal] button{background:linear-gradient(180deg,#fcd34d,#d97706);box-shadow:0 2px 0 #7c4a03}
+[data-th=royal] #mapbox{border:3px double #fbbf24}
 @keyframes twinkle{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes scan{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
 @keyframes aur{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
@@ -196,10 +172,72 @@ ol.tuto{padding-left:20px;margin:6px 0}ol.tuto li{margin:7px 0}
 .cbh{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px;flex-wrap:wrap}.cbh .fl{width:22px;height:15px}
 .cb.typing{animation:pulse 1s infinite;font-size:22px;letter-spacing:4px}
 .prop{margin-top:6px;border-top:1px dashed var(--bd);padding-top:6px;font-size:14px}
+
+/* ===== Palettes révisées et nouveaux thèmes ===== */
+[data-th=ocean]{--lk:#5eead4}[data-th=parch]{--lk:#1d6b5a}[data-th=night]{--lk:#f9a8d4}[data-th=forest]{--lk:#fcd34d}[data-th=ruby]{--lk:#fcd34d}[data-th=cyber]{--lk:#f0abfc}[data-th=ice]{--lk:#a7f3d0}[data-th=royal]{--lk:#f9a8d4}
+[data-th=desert]{--bg:#f4ecdc;--bg2:#e9d9b8;--p:#fbf6ea;--p2:#f0e4cb;--bd:#d9c39a;--tx:#33281a;--mu:#7d6b4d;--ac:#b4582a;--ac2:#8f4220;--hi:#0f766e;--lk:#0f766e;--on:#ffffff;--sea:#cfe3e6}
+[data-th=desert] body{font-family:Marcellus,Georgia,serif;background:linear-gradient(180deg,#f7f1e4,#efe3c8)}
+[data-th=desert] h1,[data-th=desert] h2,[data-th=desert] .logo b{font-family:Marcellus,serif;font-weight:400;letter-spacing:1.2px;text-transform:uppercase;font-size:15px}
+[data-th=desert] .card{border:1px solid #dcc9a2;background:linear-gradient(180deg,#fffaf0,#f7ecd4);box-shadow:0 4px 18px #7a5a1f1f}
+[data-th=desert] button{background:linear-gradient(135deg,#8f4220,#b4582a)}
+[data-th=desert] #mapbox{border:2px solid #d9c39a}
+[data-th=aurora]{--bg:#f5f3ff;--bg2:#e7e2ff;--p:#ffffff;--p2:#f0ecff;--bd:#d6cff5;--tx:#1f1b3a;--mu:#6a6590;--ac:#6d5bd0;--ac2:#5441b8;--hi:#0f9d97;--lk:#0b7f7a;--on:#ffffff;--sea:#cfe6f0}
+[data-th=aurora] body{font-family:Quicksand,system-ui,sans-serif;background:radial-gradient(900px 480px at 85% -10%,#e0d9ff,transparent),radial-gradient(700px 400px at 5% 0,#d9f0ff,transparent),var(--bg)}
+[data-th=aurora] h1,[data-th=aurora] h2,[data-th=aurora] .logo b{font-family:Quicksand,sans-serif;font-weight:700}
+[data-th=aurora] .card{background:#ffffff;border:1px solid #e0daf7;box-shadow:0 6px 24px #6d5bd01c}
+[data-th=aurora] button{background:linear-gradient(135deg,#5441b8,#6d5bd0)}
+[data-th=aurora] #bar{background:#ffffffe6}
+[data-th=blanc]{--bg:#f6f6f8;--bg2:#ececf1;--p:#ffffff;--p2:#f1f1f5;--bd:#dcdce4;--tx:#15151c;--mu:#6a6a78;--ac:#2563eb;--ac2:#1d4ed8;--hi:#0f766e;--lk:#1d4ed8;--on:#ffffff;--sea:#dbe7f0}
+[data-th=blanc] body{background:var(--bg)}
+[data-th=blanc] .card{background:#ffffff;border:1px solid #e1e1ea;box-shadow:0 2px 10px #0000000d}
+[data-th=blanc] button{background:var(--ac);box-shadow:none}
+[data-th=blanc] button.ghost{background:#f1f1f5;color:var(--tx);border:1px solid #dcdce4}
+[data-th=blanc] #bar{background:#ffffffee}
+[data-th=noir]{--bg:#000000;--bg2:#0e0e12;--p:#0b0b0e;--p2:#17171c;--bd:#2a2a33;--tx:#f2f2f5;--mu:#9a9aa8;--ac:#ffffff;--ac2:#d4d4d8;--hi:#7dd3fc;--lk:#7dd3fc;--on:#000000;--sea:#05080c}
+[data-th=noir] body{background:#000}
+[data-th=noir] .card{background:#0b0b0e;border:1px solid #26262e;box-shadow:none}
+[data-th=noir] button{background:#ffffff;color:#000;box-shadow:none}
+[data-th=noir] button.ghost{background:#17171c;color:#f2f2f5;border:1px solid #2a2a33}
+[data-th=noir] #bar{background:#000000ee}
+a{color:var(--lk,var(--hi))}
+h3.sec{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--mu);margin:16px 0 4px;padding-top:10px;border-top:1px solid var(--bd)}
+.keyrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.keyrow input{flex:1;min-width:150px}
+a.btnlink{display:inline-block;padding:8px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--p2);text-decoration:none;color:var(--lk,var(--hi));font-weight:600;font-size:14px}
+/* ===== Forme (indépendante du thème) et niveau d'animations ===== */
+html[data-shape=square] :where(.card,button,input,select,textarea,.chip,.tag,#mapbox,.cb,.act,.q,.warn,#toast,#sel,#cine,.zc button,#drawer .dr,.leaflet-control-layers,.leaflet-bar a){border-radius:3px!important}
+html[data-fx=low] *,html[data-fx=low] *::before,html[data-fx=low] *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-fx=low] body::before,html[data-fx=low] body::after{display:none!important}
+html[data-fx=low] .float,html[data-fx=low] .wave,html[data-fx=low] .sun,html[data-fx=low] .logo svg,html[data-fx=low] .logo b,html[data-fx=low] .era{animation:none!important}
+html[data-fx=none] *,html[data-fx=none] *::before,html[data-fx=none] *::after{animation:none!important;transition:none!important}
+/* ===== Noms des pays sur la carte ===== */
+.nlw{pointer-events:none}
+.nl{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-weight:700;line-height:1.05;color:var(--lbc,#fff);text-shadow:0 0 2px var(--lbs,#000),0 0 5px var(--lbs,#000),0 1px 3px var(--lbs,#000);letter-spacing:.3px}
+.nl i{display:block;font-style:normal;font-weight:600;font-size:.72em;opacity:.92}
+html[data-base=light]{--lbc:#1b1b22;--lbs:#ffffff}
+/* ===== Taille de la carte et plein écran avec panneau latéral ===== */
+#mapbox[data-h] #lmap,#mapbox[data-h] #cmap{aspect-ratio:auto;height:calc(var(--mh,60)*1vh)}
+body.fsm{overflow:hidden}
+body.fsm #wrap{display:block;max-width:none;margin:0;padding:0}
+body.fsm #mapbox{position:fixed!important;left:0;right:0;bottom:0;top:var(--barh,54px)!important;z-index:1500;border-radius:0!important;border:0;box-shadow:none}
+body.fsm #lmap,body.fsm #cmap{aspect-ratio:auto!important;height:calc(100vh - var(--barh,54px))!important;height:calc(100dvh - var(--barh,54px))!important}
+body.fsm #side{position:fixed;top:var(--barh,54px);right:0;bottom:0;width:min(420px,94vw);z-index:2200;overflow:auto;padding:12px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-left:1px solid var(--bd);transition:transform .3s ease}
+body.fsm.sidehide #side{transform:translateX(104%)}
+#sidetg{display:none}
+body.fsm #sidetg{display:block;position:fixed;top:calc(var(--barh,54px) + 58px);right:calc(min(420px,94vw) + 12px);z-index:2300;transition:right .3s ease;width:38px;height:38px;padding:0}
+body.fsm.sidehide #sidetg{right:12px}
+body.fsm .zc{right:calc(min(420px,94vw) + 12px);transition:right .3s ease}body.fsm.sidehide .zc{right:12px}
+body.fsm #cine.on{position:absolute;left:12px;bottom:12px;width:min(540px,calc(100% - min(420px,94vw) - 40px));border:1px solid var(--bd);border-radius:14px;z-index:1200}
+body.fsm.sidehide #cine.on{width:min(560px,calc(100% - 24px))}
+@media(max-width:760px){body.fsm #side{top:auto;left:0;right:0;width:auto;height:46vh;border-left:0;border-top:1px solid var(--bd)}body.fsm.sidehide #side{transform:translateY(104%)}body.fsm #sidetg{top:auto;bottom:calc(46vh + 10px);right:12px}body.fsm.sidehide #sidetg{bottom:12px}body.fsm .zc{right:12px}body.fsm #cine.on{width:calc(100% - 24px);bottom:calc(46vh + 10px)}body.fsm.sidehide #cine.on{bottom:12px}body.fsm #sel{bottom:calc(46vh + 10px)}}
+
+.own-b{display:inline-block;margin:2px 0 6px;padding:3px 10px;border-radius:20px;border:1px solid var(--bd);background:var(--p2);font-size:13px}.own-b.mine{border-color:var(--ac);color:var(--ac)}
+.eraban .art{margin-bottom:8px;border-radius:14px;height:64px}
+details.grp{border:1px dashed var(--bd);border-radius:12px;padding:8px 10px;margin:8px 0}details.grp summary{cursor:pointer;font-weight:700}
+.stt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.stt td,.stt th{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:left}
 </style></head><body>
 <header id="bar"></header>
 <div id="wrap"><div id="mapbox"><div id="lmap"></div><div id="cmap"></div><div id="cmsg"></div><div id="sel"></div><div id="mapld"><span class="ring"></span><span id="mapldt"></span></div><div id="cine"></div><div class="zc"><button onclick="eb()" aria-label="Fullscreen" title="F">⤢</button><button onclick="mo()" aria-label="Map options" title="O">🎛️</button></div></div><aside id="side"><p class="mut">…</p></aside></div>
-<div id="prog"></div><div id="drawer"></div>
+<div id="prog"></div><div id="drawer"></div><button id="sidetg" class="ghost" onclick="sideTg()" aria-label="Panel">◧</button>
 <div id="toast" onclick="this.style.display='none'"></div>
 <script>setTimeout(function(){if(window.__capOk)return;var s=document.getElementById("side");if(s)s.innerHTML='<div class="card"><h2>Cap Historica</h2><p>Le jeu n\'a pas pu démarrer : réseau coupé, bloqueur de contenu (désactive-le pour ce site) ou navigateur trop ancien. Recharge la page.</p><button onclick="location.reload()">Recharger</button></div>';var m=document.getElementById("mapbox");if(m)m.style.display="none"},12000)</script>
 <script type="module">
@@ -452,12 +490,16 @@ const TT4=[["🗣️ Discussions", "🗣️ Discussions", "🗣️ Diálogos", "
 TT4.forEach(r=>TM[r[0]]=r);
 const TT5=[["enregistré", "saved", "guardado", "已保存", "сохранено"], ["non enregistré", "unsaved", "sin guardar", "未保存", "не сохранено"], ["✏️ Modifier mes actions", "✏️ Edit my actions", "✏️ Editar mis acciones", "✏️ 修改我的行动", "✏️ Изменить мои действия"], ["Tu es prêt : tes actions sont verrouillées. Appuie sur « Modifier » pour les changer.", "You're ready: your actions are locked. Press “Edit” to change them."], ["Action supprimée.", "Action deleted.", "Acción eliminada.", "行动已删除。", "Действие удалено."], ["Dupliquer", "Duplicate", "Duplicar", "复制", "Дублировать"], ["Diplomatie", "Diplomacy", "Diplomacia", "外交", "Дипломатия"], ["Militaire", "Military", "Militar", "军事", "Армия"], ["Recherche", "Research", "Investigación", "研究", "Наука"], ["Culture", "Culture", "Cultura", "文化", "Культура"], ["Espionnage", "Espionage", "Espionaje", "间谍", "Шпионаж"], ["Envoyer un émissaire à … pour proposer …", "Send an envoy to … to propose …"], ["Lancer un grand programme économique : …", "Launch a major economic program: …"], ["Mobiliser et déployer l'armée vers … afin de …", "Mobilize and deploy the army to … in order to …"], ["Financer la recherche sur …", "Fund research into …"], ["Organiser un grand événement culturel ou religieux : …", "Organize a major cultural or religious event: …"], ["Envoyer des espions chez … pour découvrir …", "Send spies to … to find out …"], ["Délai par tour", "Time limit per turn", "Límite por turno", "每回合期限", "Лимит на ход"], ["Aucun", "None", "Ninguno", "无", "Нет"], ["⏳ Délai écoulé", "⏳ Time's up"], ["⏳ Délai écoulé : le tour est résolu.", "⏳ Time's up: the turn is being resolved."], ["✅ Tous les joueurs sont prêts : le tour est résolu.", "✅ All players are ready: the turn is being resolved."], ["⬇ Exporter la chronique", "⬇ Export the chronicle"], ["Message supprimé ✓", "Message deleted ✓"], ["📴 Hors ligne : tes changements seront envoyés au retour du réseau.", "📴 Offline: your changes will be sent when the network is back."], ["🌐 De retour en ligne.", "🌐 Back online."]];
 TT5.forEach(r=>TM[r[0]]=r);
+const TT6=[["Impossible de charger la carte du monde.", "Couldn't load the world map.", "No se pudo cargar el mapa del mundo.", "无法加载世界地图。", "Не удалось загрузить карту мира."], ["Réessayer", "Retry", "Reintentar", "重试", "Повторить"], ["Apparence", "Appearance", "Apariencia", "外观", "Оформление"], ["Profil", "Profile", "Perfil", "个人资料", "Профиль"], ["Intelligence artificielle", "Artificial intelligence", "Inteligencia artificial", "人工智能", "Искусственный интеллект"], ["Forme", "Shape", "Forma", "形状", "Форма"], ["Arrondie", "Rounded", "Redondeada", "圆角", "Скруглённая"], ["Rectangle", "Rectangle", "Rectángulo", "矩形", "Прямоугольная"], ["Animations", "Animations", "Animaciones", "动画", "Анимации"], ["Complètes", "Full", "Completas", "完整", "Полные"], ["Réduites", "Reduced", "Reducidas", "精简", "Сниженные"], ["Aucune", "None", "Ninguna", "无", "Нет"], ["Taille de la carte", "Map size", "Tamaño del mapa", "地图大小", "Размер карты"], ["Auto", "Auto", "Auto", "自动", "Авто"], ["Noms des pays sur la carte", "Country names on the map", "Nombres de países en el mapa", "地图上显示国家名称", "Названия стран на карте"], ["Taille des noms", "Name size", "Tamaño de los nombres", "名称大小", "Размер названий"], ["Plein écran avec panneau", "Full screen with side panel", "Pantalla completa con panel", "全屏（含侧边面板）", "Полный экран с панелью"], ["Blanc", "White", "Blanco", "白色", "Белая"], ["Noir", "Black", "Negro", "黑色", "Чёрная"]];
+TT6.forEach(r=>TM[r[0]]=r);
+const TT7=[["Ce territoire t'appartient", "This territory is yours"], ["Contrôle {0} territoire(s)", "Controls {0} territory(ies)"], ["Rendre indépendant", "Make independent", "Hacer independiente", "使其独立", "Дать независимость"], ["Rendre {0} indépendant ?", "Make {0} independent?"], ["Ce territoire est déjà indépendant.", "This territory is already independent."], ["{0} a rendu son indépendance à {1}.", "{0} granted independence to {1}."], ["🕊️ {0} est indépendant : un joueur peut maintenant le prendre.", "🕊️ {0} is independent: a player can now take it."], ["Groupes", "Groups", "Grupos", "群组", "Группы"], ["➕ Nouveau groupe", "➕ New group", "➕ Nuevo grupo", "➕ 新建群组", "➕ Новая группа"], ["Nom du groupe", "Group name", "Nombre del grupo", "群组名称", "Название группы"], ["+ ajouter une nation…", "+ add a nation…", "+ añadir una nación…", "+ 添加国家…", "+ добавить нацию…"], ["Créer le groupe", "Create the group", "Crear el grupo", "创建群组", "Создать группу"], ["Membres : {0}", "Members: {0}", "Miembros: {0}", "成员：{0}", "Участники: {0}"], ["Supprimer le groupe", "Delete the group", "Borrar el grupo", "删除群组", "Удалить группу"], ["Groupe créé ✓", "Group created ✓"], ["Ajoute au moins une nation au groupe.", "Add at least one nation to the group."], ["📊 Stockage", "📊 Storage", "📊 Almacenamiento", "📊 存储", "📊 Хранилище"], ["Estimation de l'utilisation de Firebase (offre gratuite Spark : 1 Gio stockés, 20 000 écritures et 50 000 lectures par jour).", "Firebase usage estimate (free Spark plan: 1 GiB stored, 20,000 writes and 50,000 reads per day)."], ["Taille de la partie ouverte : {0}", "Size of the open game: {0}"], ["Tes parties : {0} au total.", "Your games: {0} in total."], ["Parties actives", "Active games", "Partidas activas", "活跃游戏", "Активные игры"], ["Joueurs par partie", "Players per game", "Jugadores por partida", "每局玩家数", "Игроков в игре"], ["Tours par jour et par partie", "Turns per day per game", "Turnos por día y partida", "每局每日回合数", "Ходов в день на игру"], ["Besoin", "Needed", "Necesario", "需求", "Нужно"], ["Limite", "Limit", "Límite", "上限", "Лимит"], ["Parties max", "Max games", "Máx. partidas", "最多游戏", "Макс. игр"], ["Stockage", "Storage", "Almacenamiento", "存储", "Хранилище"], ["Écritures / jour", "Writes / day"], ["Lectures / jour", "Reads / day"], ["Hypothèses : 6 écritures par joueur et par tour, et chaque écriture relue par chaque joueur de la partie. Vérifie l'usage réel dans la console Firebase > Usage.", "Assumptions: 6 writes per player per turn, and each write re-read by every player in the game. Check real usage in the Firebase console > Usage."], ["Compacter la partie", "Compact the game"], ["Partie compactée ✓", "Game compacted ✓"], ["Seul l'hôte peut compacter la partie.", "Only the host can compact the game."], ["Mo", "MB", "MB", "MB", "МБ"], ["Ko", "KB", "KB", "KB", "КБ"]];
+TT7.forEach(r=>TM[r[0]]=r);
 const t=(s,...a)=>{const r=TM[s];let o=LI===0||!r?s:(r[LI]||r[1]||s);a.forEach((v,i)=>o=o.split("{"+i+"}").join(v));return o};
 const LANGN=()=>LN[LI][2];
 document.documentElement.lang=LN[LI][0];
 
 const DIFF={facile:"Monde clément : les ordres des joueurs réussissent souvent, les IA sont passives.",normal:"Équilibré et plausible.",réaliste:"Conséquences réalistes (logistique, économie, opinion, rivalités) ; les plans ambitieux échouent souvent.",difficile:"Impitoyable : IA agressives et opportunistes, crises, coups d'État et guerres fréquents."};
-const VER="Cap Historica · v26.11.30";
+const VER="Cap Historica · v26.12.01";
 const DAY=864e5,MAXG=3,GL="https://generativelanguage.googleapis.com/v1beta/models";
 const PROV={
   gemini:{n:"Google Gemini · gratuit",free:1,k:"https://aistudio.google.com/apikey",def:["gemini-2.5-flash","gemini-2.5-flash-lite"]},
@@ -491,7 +533,7 @@ let AI=J(ls.get("ai"),null);
 if(!AI){AI={prov:"gemini",keys:{},models:{},lists:{}};if(ls.get("gk"))AI.keys.gemini=ls.get("gk");if(ls.get("gm"))AI.models.gemini=ls.get("gm")}
 AI.keys=AI.keys||{};AI.models=AI.models||{};AI.lists=AI.lists||{};if(!PROV[AI.prov])AI.prov="gemini";
 const saveAI=()=>ls.set("ai",JSON.stringify(AI)),mdl=()=>AI.models[AI.prov]||PROV[AI.prov].def[0];
-const MO=Object.assign({op:45,bd:1,lb:1,grid:1,mode:"owner"},J(ls.get("mo"),{}));
+const MO=Object.assign({op:45,bd:1,lb:1,grid:1,mode:"owner",h:0,ls:1,nm:1},J(ls.get("mo"),{}));
 const NAR=Object.assign({on:false,g:"f",r:1,p:1,v:""},J(ls.get("nar"),{}));
 const LIB=J(ls.get("maps"),[]).filter(m=>m&&m.v>=2&&m.t&&m.t[0]);
 const LF=window.LF={name:"",max:6,step:12,year:1936,month:1,diff:"normal",aiOthers:true,ctx:"",ai:false,md:"",mapObj:null,view:null,owners:null,jc:"",menu:"",gn:12,sea:50,rel:50,frag:50,edu:null};
@@ -501,7 +543,7 @@ const names=()=>custom()?(MAPDATA?MAPDATA.t.map(x=>x.n):[]):feats.map(f=>f.prope
 const own=n=>own_[n]||n;
 const me=()=>G&&user&&G.players&&G.players[user.uid]||null;
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const l=.45,a=.45*Math.min(l,1-l),f=k=>{const q=(k+h/30)%12;return l-a*Math.max(-1,Math.min(q-3,9-q,1))};return "#"+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,"0")).join("")};
-const colorOf=n=>{if(custom()&&MAPDATA){const x=MAPDATA.t.find(q=>q.n===n);if(x)return x.c}return hue(n)};
+const colorOf=n=>{if(custom()&&MAPDATA){const x=MAPDATA.t.find(q=>q.n===n);if(x)return x.c}return custom()?hue(n):natColor(n)};
 const nations=()=>[...new Set(names().map(own))].sort((a,b)=>a.localeCompare(b));
 const mon=m=>new Date(2000,m-1,1).toLocaleString(LN[LI][3],{month:"short"});
 const yr=y=>y<0?Math.abs(y)+" "+t("av. J.-C."):""+y;
@@ -575,7 +617,7 @@ async function loadWorld(){
     const p=f.properties||{},n=g(p,"NAME")||g(p,"name");if(!n||n==="Antarctica")return false;
     let iso=g(p,"ISO_A2_EH");if(!iso||iso==="-99")iso=g(p,"ISO_A2");
     f.properties={n,iso:iso&&iso!=="-99"?String(iso):"",pop:+g(p,"POP_EST")||0,gdp:+(g(p,"GDP_MD")??g(p,"GDP_MD_EST"))||0,cont:g(p,"CONTINENT")||"",sub:g(p,"SUBREGION")||"",eco:g(p,"ECONOMY")||"",inc:g(p,"INCOME_GRP")||""};
-    FP[n]=f.properties;return true;
+    f.properties.lab=labelInfo(f);FP[n]=f.properties;return true;
   });
 }
 const ramp=v=>{v=Math.max(0,Math.min(1,v||0));return `hsl(${Math.round(215-185*v)},70%,${Math.round(48-6*v)}%)`};
@@ -589,35 +631,32 @@ function lstyle(f){const r=lstyle0(f),n=f.properties.n;if(FLASH.has(n)){r.color=
 const curView=()=>{const v=G?J(G.viewJson||"",null):LF.view;return v&&Number.isFinite(+v.lat)&&Number.isFinite(+v.lng)?v:null};
 function fitWorld(){
   const b=L.latLngBounds([[-60,-180],[82,180]]);LM.invalidateSize();const z=LM.getBoundsZoom(b,false);
-  LM.setMinZoom(Math.max(0,z-1));LM.setView([20,5],z,{animate:false});
+  LM.setMinZoom(z);LM.setView([20,5],z,{animate:false});
 }
-function wrapView(){
-  const z=LM.getZoom(),c=LM.getCenter(),pc=LM.getPixelBounds().getCenter(),Hh=256*Math.pow(2,z);let lat=c.lat,lng=c.lng,ch=false;
-  if(lng>180||lng<-180){lng=(((lng+180)%360)+360)%360-180;ch=true}
-  if(pc.y<0||pc.y>Hh){lat=LM.unproject(L.point(pc.x,((pc.y%Hh)+Hh)%Hh),z).lat;ch=true}
-  if(ch)LM.setView([lat,lng],z,{animate:false});
-}
+function wrapView(){const c=LM.getCenter();if(c.lng>180||c.lng<-180)LM.setView([c.lat,(((c.lng+180)%360)+360)%360-180],LM.getZoom(),{animate:false})}
 let RND=null;
 function drawLeaf(){
   if(!LM){
-    const CRSW=L.extend({},L.CRS.EPSG3857,{wrapLat:[-85.0511,85.0511]});RND=L.canvas({padding:.5});
-    const LMO={minZoom:1,maxZoom:14,zoomSnap:.5,preferCanvas:true};
-    try{LM=L.map("lmap",{...LMO,crs:CRSW,worldCopyJump:false}).setView([20,5],2)}catch(e){console.warn("CRS de repli",e);$("#lmap")._leaflet_id=undefined;LM=L.map("lmap",{...LMO,worldCopyJump:true}).setView([20,5],2)}
+    RND=L.canvas({padding:.5});
+    LM=L.map("lmap",{minZoom:1,maxZoom:14,zoomSnap:.5,preferCanvas:true,worldCopyJump:false,maxBounds:[[-85,-100000],[85,100000]],maxBoundsViscosity:1}).setView([20,5],2);
     const tl=(u,o)=>L.tileLayer(u,{maxZoom:19,...o}),at="© OpenStreetMap · © CARTO",es="Tiles © Esri";
     const base={"🌑 Sombre":tl("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{subdomains:"abcd",attribution:at}),"🗺️ Clair":tl("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",attribution:at}),"🛣️ Rues":tl("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{attribution:es,maxZoom:18}),"⛰️ Relief":tl("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{attribution:es,maxZoom:18}),"🛰️ Satellite":tl("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:es,maxZoom:18})};
     const cities=L.layerGroup(),labels=tl("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",{subdomains:"abcd",pane:"shadowPane"});
-    base["🌑 Sombre"].addTo(LM);L.control.layers(base,{"🏙️ Villes":cities,"🔤 Noms":labels},{position:"topleft"}).addTo(LM);
+    BASES=base;const pref=ls.get("basePref"),bn=base[pref]?pref:(LIGHT.has(TH)?"🗺️ Clair":"🌑 Sombre");base[bn].addTo(LM);baseTone(bn);LM.on("baselayerchange",e=>{ls.set("basePref",e.name);baseTone(e.name)});L.control.layers(base,{"🏙️ Villes":cities,"🔤 Noms":labels},{position:"topleft"}).addTo(LM);
     let cl=false;LM.on("overlayadd",async e=>{if(e.layer!==cities||cl)return;cl=true;
       for(const u of["ne_10m_populated_places_simple","ne_110m_populated_places_simple"]){
         try{const j=await (await fetch("https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/"+u+".geojson")).json();(j.features||[]).filter(f=>(f.properties.pop_max||f.properties.POP_MAX||0)>=7e5).forEach(f=>{const p=f.properties,c=f.geometry.coordinates;[-360,0,360].forEach(o=>L.circleMarker([c[1],c[0]+o],{radius:3,color:"#fff",weight:1,fillColor:"#e0914f",fillOpacity:1}).bindTooltip((p.name||p.NAME)+" · "+Math.round((p.pop_max||p.POP_MAX)/1e5)/10+" M").addTo(cities))});break}catch{}}});
-    LM.on("click",()=>{SEL="";showSel();colorMap();side()});LM.on("moveend",wrapView);
+    LM.on("click",()=>{SEL="";showSel();colorMap();side()});LM.on("moveend",()=>{wrapView();updLabels(false)});LM.on("zoomend",()=>updLabels(true));
   }
   LM.invalidateSize();
   LGs.forEach(g=>g.remove());LGs=[];
-  if(!feats.length)return;
+  const cm=$("#cmsg");
+  if(!feats.length){cm.style.display="flex";cm.innerHTML=`<div>${t("Impossible de charger la carte du monde.")}<br><button style="pointer-events:auto" onclick="retryWorld()">${t("Réessayer")}</button></div>`;return}
+  cm.style.display="none";
   [-360,0,360].forEach(off=>LGs.push(L.geoJSON(feats,{renderer:RND,coordsToLatLng:c=>L.latLng(c[1],c[0]+off),style:lstyle,onEachFeature:(f,l)=>{l.bindTooltip(f.properties.n,{sticky:true});l.on("click",e=>{L.DomEvent.stopPropagation(e);select(f.properties.n)})}}).addTo(LM)));
-  if(!fitted){fitWorld();fitted=true}
+  if(!fitted){fitWorld();fitted=true;setTimeout(()=>{refit();fitWorld()},300)}
   const v=curView();if(v)LM.setView([+v.lat,+v.lng],Math.max(2,Math.min(8,+v.z||3)));
+  updLabels(true);
 }
 
 /* ---------- Monde inventé : relief procédural torique (bruit fractal, biomes, rivières) ---------- */
@@ -717,18 +756,24 @@ function drawEv(){
   ev.forEach(e=>{const p=custom()?(Number.isFinite(e.x)&&Number.isFinite(e.y)?llx(e.x,e.y):null):(Number.isFinite(e.lat)&&Number.isFinite(e.lng)?[e.lat,e.lng]:null);if(!p)return;
     L.marker(p,{icon:L.divIcon({className:"mk",html:'<span class="rp"></span>'+esc(e.ic||"📍"),iconSize:[24,24]})}).bindTooltip(esc((e.nation?e.nation+" : ":"")+e.texte)).addTo(EVL.g)});
 }
-function colorMap(){if(custom())paintOv();else LGs.forEach(g=>g.setStyle(lstyle))}
+function colorMap(){if(custom())paintOv();else{LGs.forEach(g=>g.setStyle(lstyle));const sg=JSON.stringify(own_);updLabels(sg!==lsig);lsig=sg}}
 function drawMap(){
   if(!user)return;
   const cu=custom();$("#lmap").style.display=cu?"none":"block";$("#cmap").style.display=cu?"block":"none";
   if(cu)drawCustom();else drawLeaf();showSel();drawEv();
 }
-const refit=()=>{if(LM)LM.invalidateSize();if(CM){CM.invalidateSize();if(TR){const mz=CM.getBoundsZoom([[0,0],[600,1000]],false);CM.setMinZoom(mz);if(CM.getZoom()<mz)CM.fitBounds([[0,0],[600,1000]],{animate:false})}}};
-window.eb=()=>{const b=$("#mapbox"),on=!b.classList.contains("fs");b.classList.toggle("fs",on);document.body.style.overflow=on?"hidden":"";
-  if(on&&b.requestFullscreen&&!document.fullscreenElement)b.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-  setTimeout(refit,80)};
-document.addEventListener("fullscreenchange",()=>{const b=$("#mapbox");if(!document.fullscreenElement&&b.classList.contains("fs")){b.classList.remove("fs");document.body.style.overflow="";setTimeout(refit,80)}});
-window.mo=()=>{if($("#mapbox").classList.contains("fs"))eb();mapOpen=!mapOpen;side()};
+const refit=()=>{if(LM){LM.invalidateSize({animate:false});try{const z=LM.getBoundsZoom(L.latLngBounds([[-60,-180],[82,180]]),false);LM.setMinZoom(z);if(LM.getZoom()<z)LM.setZoom(z)}catch(e){}}if(CM){CM.invalidateSize();if(TR){const mz=CM.getBoundsZoom([[0,0],[600,1000]],false);CM.setMinZoom(mz);if(CM.getZoom()<mz)CM.fitBounds([[0,0],[600,1000]],{animate:false})}}};
+window.eb=()=>{
+  const on=!document.body.classList.contains("fsm");
+  document.documentElement.style.setProperty("--barh",($("#bar").offsetHeight||54)+"px");
+  document.body.classList.toggle("fsm",on);document.body.classList.remove("sidehide");
+  const de=document.documentElement;
+  if(on&&de.requestFullscreen&&!document.fullscreenElement)de.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  setTimeout(refit,60);setTimeout(refit,380);side();
+};
+window.sideTg=()=>{document.body.classList.toggle("sidehide");setTimeout(refit,340)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("fsm")&&!document.fullscreenElement)window.eb()});
+window.mo=()=>{mapOpen=!mapOpen;side()};
 {let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(refit,150)}).observe($("#mapbox"))}
 
 /* ---------- Drapeaux et fiches pays ---------- */
@@ -769,9 +814,9 @@ function card(){
   }
   kv=kv.filter(([,v])=>v!=null&&v!==""&&!String(v).startsWith("undefined"));
   const free=!Object.values((G&&G.players)||{}).some(p=>p.nation===o),canPlay=G&&m&&!m.nation&&free;
-  return `<div class="card" id="cc"><div class="cc">${flagOf(n)}<div><h2>${esc(n)}</h2>${o!==n?`<div class="mut">${t("Contrôlé par {0}",esc(o))}</div>`:""}</div></div>
+  return `<div class="card" id="cc"><div class="cc">${flagOf(n)}<div><h2>${esc(n)}</h2>${o!==n?`<div class="own-b${o===myN()?" mine":""}">${o===myN()?"👑 "+t("Ce territoire t'appartient"):"🏴 "+t("Contrôlé par {0}",esc(o))}</div>`:(G&&ownedCount(n)>1?`<div class="own-b mine">🌍 ${t("Contrôle {0} territoire(s)",ownedCount(n))}</div>`:"")}</div></div>
   ${a&&a.desc?`<p class="mut">${esc(a.desc)}</p>`:""}<div class="kv">${kv.map(([k,v])=>`<span>${k}</span><span>${esc(v)}</span>`).join("")}</div>${bars}
-  <div class="row">${canPlay?`<button data-n="${esc(o)}" onclick="pickSel(this.dataset.n)">${t("🎮 Jouer {0}",esc(o))}</button>`:""}${!custom()&&!a?`<button class="ghost" onclick="ficheAI()" ${busy?"disabled":""}>${busy==="fi"?t("L'IA rédige…"):t("📋 Fiche détaillée (IA)")}</button>`:""}<button class="ghost" onclick="selClear()">${t("Fermer")}</button></div></div>`;
+  <div class="row">${canPlay?`<button data-n="${esc(o)}" onclick="pickSel(this.dataset.n)">${t("🎮 Jouer {0}",esc(o))}</button>`:""}${!custom()&&!a?`<button class="ghost" onclick="ficheAI()" ${busy?"disabled":""}>${busy==="fi"?t("L'IA rédige…"):t("📋 Fiche détaillée (IA)")}</button>`:""}${G&&o!==n&&(o===myN()||G.host===user.uid)?`<button class="ghost" data-n="${esc(n)}" onclick="liberate(this.dataset.n)">🕊️ ${t("Rendre indépendant")}</button>`:""}<button class="ghost" onclick="selClear()">${t("Fermer")}</button></div></div>`;
 }
 window.selClear=()=>{SEL="";showSel();colorMap();side()};
 window.ficheAI=async()=>{
@@ -818,13 +863,32 @@ window.stopSpeak=()=>{spk++;if(hasTTS)speechSynthesis.cancel()};
 const LOGO=`<svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/><path d="M16 4l3.5 12L16 28l-3.5-12z" fill="var(--ac)"/><path d="M4 16l12-3.5L28 16l-12 3.5z" fill="var(--hi)" opacity=".8"/></svg>`;
 
 /* ---------- Illustrations, thèmes, menu latéral ---------- */
-const THEMES=[["ocean","🌊","Océan","#07131f","#f5b942","#2dd4bf"],["parch","📜","Parchemin","#efe4cc","#b45f1c","#2f7d6b"],["night","🌌","Nuit","#0f0d1a","#c4a1ff","#f472b6"],["forest","🌲","Forêt","#07140e","#a3e635","#fbbf24"],["ruby","🍷","Rubis","#14070b","#fb7185","#fbbf24"],["desert","🏜️","Désert","#f6ead2","#c2410c","#0d9488"],["cyber","🤖","Cyber","#05030f","#22d3ee","#f0abfc"],["aurora","🌈","Aurore","#eef6ff","#7c3aed","#06b6d4"],["ice","❄️","Glace","#0a1822","#7dd3fc","#a7f3d0"],["royal","👑","Royal","#100a1f","#fbbf24","#f472b6"]];
+const THEMES=[["ocean","🌊","Océan","#07131f","#f5b942","#2dd4bf"],["parch","📜","Parchemin","#efe4cc","#b45f1c","#2f7d6b"],["night","🌌","Nuit","#0f0d1a","#c4a1ff","#f472b6"],["forest","🌲","Forêt","#07140e","#a3e635","#fbbf24"],["ruby","🍷","Rubis","#14070b","#fb7185","#fbbf24"],["desert","🏜️","Désert","#f4ecdc","#b4582a","#0f766e"],["cyber","🤖","Cyber","#05030f","#22d3ee","#f0abfc"],["aurora","🌈","Aurore","#f5f3ff","#6d5bd0","#0f9d97"],["ice","❄️","Glace","#0a1822","#7dd3fc","#a7f3d0"],["royal","👑","Royal","#100a1f","#fbbf24","#f472b6"],["blanc","⬜","Blanc","#f6f6f8","#2563eb","#0f766e"],["noir","⬛","Noir","#000000","#ffffff","#7dd3fc"]];
 const ART={
  hero:`<svg viewBox="0 0 320 150" class="art" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hi)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".06"/></linearGradient></defs><rect width="320" height="150" rx="16" fill="url(#gs)"/><circle cx="262" cy="40" r="22" fill="var(--ac)" class="sun"/><g class="float"><circle cx="96" cy="70" r="42" fill="var(--p2)" stroke="var(--hi)" stroke-width="2"/><path d="M58 66c14-12 24 6 38-2s26-12 40 4M60 88c18 8 30-6 46 0s24 6 32-2" fill="none" stroke="var(--hi)" stroke-width="2" opacity=".85"/><ellipse cx="96" cy="70" rx="18" ry="42" fill="none" stroke="var(--hi)" opacity=".5"/><path d="M96 20v100" stroke="var(--hi)" opacity=".4"/></g><g class="float" style="animation-delay:-1.5s"><path d="M196 112h40l-7 11h-26z" fill="var(--ac2)"/><path d="M216 112V74l22 34z" fill="var(--tx)" opacity=".92"/><path d="M214 112V84l-18 24z" fill="var(--tx)" opacity=".7"/></g><path d="M0 124c40-14 80 8 120-2s80-14 120-2 60 6 80 0v30H0z" fill="var(--hi)" opacity=".28" class="wave"/></svg>`,
  folder:`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><path d="M8 20h18l6 7h24v26H8z" fill="var(--p2)" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round"/><path d="M8 30h48" stroke="var(--ac)" stroke-width="2" opacity=".6"/><circle cx="48" cy="46" r="6" fill="var(--hi)" class="sun"/></svg>`,
  scroll:`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><rect x="12" y="8" width="40" height="46" rx="6" fill="var(--p2)" stroke="var(--ac)" stroke-width="2"/><path d="M20 22h24M20 30h24M20 38h15" stroke="var(--mu)" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="46" r="7" fill="var(--ac)" class="sun"/></svg>`,
  book:`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><path d="M8 14c10-4 18-2 24 4 6-6 14-8 24-4v34c-10-4-18-2-24 4-6-6-14-8-24-4z" fill="var(--p2)" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round"/><path d="M32 18v34" stroke="var(--ac)" stroke-width="2"/></svg>`
 };
+ART.compass=`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="var(--p2)" stroke="var(--ac)" stroke-width="2"/><path d="M32 14l6 18-6 18-6-18z" fill="var(--ac)"/><path d="M14 32l18-6 18 6-18 6z" fill="var(--hi)" opacity=".7"/><circle cx="32" cy="32" r="3" fill="var(--tx)"/></svg>`;
+ART.cap=`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><path d="M32 16L6 28l26 12 26-12z" fill="var(--ac)"/><path d="M16 34v10c0 4 8 8 16 8s16-4 16-8V34l-16 8z" fill="var(--p2)" stroke="var(--ac)" stroke-width="2"/><path d="M56 28v14" stroke="var(--hi)" stroke-width="3"/></svg>`;
+ART.key=`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><circle cx="22" cy="32" r="10" fill="none" stroke="var(--ac)" stroke-width="4"/><path d="M32 32h24M48 32v8M40 32v6" stroke="var(--ac)" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="32" r="3" fill="var(--hi)"/></svg>`;
+ART.chat=`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><path d="M8 10h32a4 4 0 014 4v16a4 4 0 01-4 4H22l-8 8v-8H8a4 4 0 01-4-4V14a4 4 0 014-4z" fill="var(--p2)" stroke="var(--ac)" stroke-width="2"/><path d="M28 28h28a4 4 0 014 4v14a4 4 0 01-4 4h-6v8l-8-8H28a4 4 0 01-4-4V32a4 4 0 014-4z" fill="var(--ac)" opacity=".85"/></svg>`;
+ART.quill=`<svg viewBox="0 0 64 64" class="art sm" aria-hidden="true"><path d="M50 8C30 10 18 24 16 44l-6 10 12-4C42 48 52 32 50 8z" fill="var(--p2)" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round"/><path d="M16 44L40 20" stroke="var(--ac)" stroke-width="2"/></svg>`;
+const ARTL={mine:ART.folder,new:ART.compass,edu:ART.cap,join:ART.key};
+function eraArt(y){
+  const g='<defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hi)" stop-opacity=".30"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".08"/></linearGradient></defs><rect width="320" height="64" rx="14" fill="url(#eg)"/><rect y="54" width="320" height="10" fill="var(--ac)" opacity=".25"/>';
+  let sc;
+  if(y<-800)sc='<circle cx="260" cy="20" r="11" fill="var(--ac)" class="sun"/><path d="M30 54l42-36 42 36zM96 54l30-26 30 26z" fill="var(--ac)" opacity=".9"/>';
+  else if(y<476)sc='<path d="M40 54V26h120v28M32 26h136l-68-14z" fill="var(--ac)" opacity=".9"/><path d="M60 54V30M84 54V30M108 54V30M132 54V30" stroke="var(--p)" stroke-width="5"/>';
+  else if(y<1450)sc='<path d="M40 54V22h12v8h10v-8h12v8h10v-8h12v32zM140 54V34h40v20z" fill="var(--ac)" opacity=".9"/><path d="M66 54v-12h10v12z" fill="var(--p)"/>';
+  else if(y<1789)sc='<path d="M60 48h110l-14 8H74z" fill="var(--ac)"/><path d="M110 46V10l36 30zM104 46V16L76 40z" fill="var(--tx)" opacity=".9" class="float"/>';
+  else if(y<1914)sc='<path d="M40 54V28h50v26M96 54V12h12v42" fill="var(--ac)" opacity=".9"/><circle cx="118" cy="10" r="7" fill="var(--mu)" opacity=".6" class="float"/><circle cx="130" cy="2" r="9" fill="var(--mu)" opacity=".4" class="float"/>';
+  else if(y<1945)sc='<path d="M60 36l60-6 36-14 8 6-26 16 20 4v6l-30-2-30 6z" fill="var(--ac)" class="float"/>';
+  else if(y<1991)sc='<path d="M96 52c-4-14 0-28 10-40 10 12 14 26 10 40z" fill="var(--tx)" class="float"/><path d="M96 52l-8 8M116 52l8 8" stroke="var(--ac)" stroke-width="4"/>';
+  else sc='<path d="M30 54V30h16v24M52 54V14h18v40M76 54V26h14v28M96 54V20h20v34M122 54V34h14v20M142 54V22h12v32" fill="var(--ac)" opacity=".9"/>';
+  return `<svg viewBox="0 0 320 64" class="art era-b" aria-hidden="true">${g}${sc}</svg>`;
+}
 const ERAS=[[-1e9,-3500,"🦣"],[-3500,-800,"🔺"],[-800,-27,"🏛️"],[-27,476,"🏟️"],[476,1000,"🛡️"],[1000,1450,"🏰"],[1450,1650,"🎨"],[1650,1789,"👑"],[1789,1850,"⚔️"],[1850,1914,"🏭"],[1914,1945,"🪖"],[1945,1991,"🚀"],[1991,9999,"🌐"]];
 const eraIcon=y=>(ERAS.find(e=>y>=e[0]&&y<e[1])||ERAS[ERAS.length-1])[2];
 let NAVOPEN=false,PANEL="",lastVK="";
@@ -832,12 +896,12 @@ function drawer(){
   const d=$("#drawer");if(!d)return;
   const it=(k,l)=>`<button class="ghost" onclick="nav('${k}')">${l}</button>`;
   d.className=NAVOPEN?"open":"";
-  d.innerHTML=`<div class="dr-bg" onclick="nav('toggle')"></div><nav class="dr"><h2>${LOGO} ${t("Menu")}</h2>${user?it("home",t("🏠 Accueil"))+it("mine",t("📂 Mes parties"))+it("new",t("➕ Créer"))+it("edu",t("🎓 Éducatif"))+it("join",t("🔑 Rejoindre")):""}${it("tuto",t("📖 Tutoriel"))}${it("themes",t("🎨 Thèmes"))}${user?it("settings",t("⚙️ Réglages")):""}${it("about",t("ℹ️ À propos"))}</nav>`;
+  d.innerHTML=`<div class="dr-bg" onclick="nav('toggle')"></div><nav class="dr"><h2>${LOGO} ${t("Menu")}</h2>${user?it("home",t("🏠 Accueil"))+it("mine",t("📂 Mes parties"))+it("new",t("➕ Créer"))+it("edu",t("🎓 Éducatif"))+it("join",t("🔑 Rejoindre")):""}${it("tuto",t("📖 Tutoriel"))}${it("themes",t("🎨 Thèmes"))}${user?it("settings",t("⚙️ Réglages")):""}${user?it("storage",t("📊 Stockage")):""}${it("about",t("ℹ️ À propos"))}</nav>`;
 }
 window.nav=k=>{
   if(k==="toggle"){NAVOPEN=!NAVOPEN;return drawer()}
   NAVOPEN=false;
-  if(k==="tuto"||k==="themes"||k==="about"){PANEL=PANEL===k?"":k}
+  if(k==="tuto"||k==="themes"||k==="about"||k==="storage"){PANEL=PANEL===k?"":k}
   else if(k==="settings"){PANEL="";cfgOpen=true}
   else{PANEL="";if(G)stop();LF.menu=k==="home"?"":k}
   side();scrollTo({top:0,behavior:"smooth"});
@@ -845,6 +909,7 @@ window.nav=k=>{
 function panelCard(){
   if(!PANEL)return"";
   const x=`<button class="ghost" style="margin-top:8px" onclick="nav('${PANEL}')">${t("Fermer")}</button>`;
+  if(PANEL==="storage")return storCard();
   if(PANEL==="tuto")return `<div class="card"><div style="text-align:center">${ART.book}</div><h2>${t("📖 Tutoriel")}</h2><ol class="tuto" style="list-style:none;padding:0">${[1,2,3,4,5,6,7,8].map(i=>`<li>${t(TUTO[i-1])}</li>`).join("")}</ol>${x}</div>`;
   if(PANEL==="themes")return `<div class="card"><h2>${t("🎨 Thèmes")}</h2><p class="mut">${t("Choisis l'apparence du jeu. Le thème est enregistré sur cet appareil.")}</p><div class="tg">${THEMES.map(h=>`<button class="ghost ${h[0]===TH?"on":""}" onclick="setTheme('${h[0]}')"><span>${h[1]}</span> <span>${t(h[2])}</span><span style="flex-basis:100%"><i class="sw3" style="background:${h[3]}"></i><i class="sw3" style="background:${h[4]}"></i><i class="sw3" style="background:${h[5]}"></i></span></button>`).join("")}</div>${x}</div>`;
   return `<div class="card"><div style="text-align:center">${LOGO}</div><h2>Cap Historica</h2><p class="mut">${t("Cap Historica : jeu de géopolitique et d'histoire propulsé par l'IA. Idée et tests : conptetrol-commits. Conception et développement : Claude (Anthropic).")}</p><p class="mut small">${VER}</p>${x}</div>`;
@@ -854,7 +919,7 @@ const TUTO=["1. Connecte-toi avec Google ou par e-mail, puis choisis un pseudo d
 /* ---------- Carnet personnel et édition des paragraphes de la chronique ---------- */
 const nbGet=()=>ls.get("nb:"+code),nbSet=v=>ls.set("nb:"+code,v);
 function notebook(){
-  return `<div class="card"><h2>${t("📓 Carnet")}</h2><p class="mut small">${t("Épingle les paragraphes de la chronique (📌) et écris tes notes ici. Elles restent sur cet appareil.")}</p><textarea id="nb" oninput="nbSet(this.value)" style="min-height:110px">${esc(nbGet())}</textarea><div class="row"><button class="ghost sm" onclick="nbDl()">${t("Télécharger")}</button></div></div>`;
+  return `<div class="card"><div style="text-align:center">${ART.quill}</div><h2>${t("📓 Carnet")}</h2><p class="mut small">${t("Épingle les paragraphes de la chronique (📌) et écris tes notes ici. Elles restent sur cet appareil.")}</p><textarea id="nb" oninput="nbSet(this.value)" style="min-height:110px">${esc(nbGet())}</textarea><div class="row"><button class="ghost sm" onclick="nbDl()">${t("Télécharger")}</button></div></div>`;
 }
 window.nbSet=nbSet;
 window.nbDl=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([nbGet()],{type:"text/plain"}));a.download="carnet-"+code+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
@@ -881,7 +946,7 @@ function buildSteps(l){
   st.push({ic:"📜",nation:"",title:l.titre,text:l.recit,final:true});
   return st;
 }
-const rmotion=()=>typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rmotion=()=>FX==="none"||(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 function cineRefit(){try{if(custom()&&CM&&TR){CM.invalidateSize();CM.fitBounds([[0,0],[600,1000]],{animate:!rmotion()})}else if(LM)fitWorld()}catch(e){}}
 function cineMove(s){
   const mp=custom()?CM:LM;if(!mp)return;const o={duration:rmotion()?0:1.7,animate:!rmotion()};
@@ -929,8 +994,8 @@ const myN=()=>(me()&&me().nation)||"";
 const humanNs=()=>Object.values((G&&G.players)||{}).map(p=>p.nation).filter(Boolean);
 const seenKey=()=>"cs:"+code;
 const TICO={alliance:"🤝",guerre:"⚔️",paix:"🕊️",embargo:"🚫",commerce:"💱"};
-function unreadN(){if(!G||!myN())return 0;const sn=+ls.get(seenKey())||0;return(G.chat||[]).filter(m=>m.ts>sn&&m.u!==user.uid&&(m.to==="*"||m.to===myN())).length}
-function chatMsgs(){const mN=myN();return(G.chat||[]).filter(m=>CHAN==="*"?m.to==="*":((m.n===mN&&m.to===CHAN)||(m.n===CHAN&&m.to===mN)))}
+function unreadN(){if(!G||!myN())return 0;const sn=+ls.get(seenKey())||0,gi=myGroups().map(g=>"g:"+g.id);return(G.chat||[]).filter(m=>m.ts>sn&&m.u!==user.uid&&(m.to==="*"||m.to===myN()||gi.includes(m.to))).length}
+function chatMsgs(){const mN=myN();if(CHAN.startsWith("g:"))return(G.chat||[]).filter(m=>m.to===CHAN);return(G.chat||[]).filter(m=>CHAN==="*"?m.to==="*":((m.n===mN&&m.to===CHAN)||(m.n===CHAN&&m.to===mN)))}
 async function addChat(list){
   const ref=doc(db,"games",code);
   await runTransaction(db,async tx=>{const sn=await tx.get(ref);if(!sn.exists())throw Error("?");tx.update(ref,{chat:[...(sn.data().chat||[]),...list.map(m=>({id:Math.random().toString(36).slice(2,9)+Date.now().toString(36),...m}))].slice(-120),...touch()})});
@@ -939,23 +1004,64 @@ function chatBubble(m){
   const mine=m.u===user.uid,pr=m.prop;
   return `<div class="cb ${mine?"me":""} ${m.ai?"ai":""}"><div class="cbh">${flagOf(m.n)} <b>${esc(m.n)}</b>${m.re?` <span class="mut small">→ ${esc(m.re)}</span>`:""}${m.ai?` <span class="tag">IA</span>`:""}${m.id&&(mine||G.host===user.uid)?` <button class="ghost sm" onclick="delMsg('${m.id}')" title="${t("🗑️ Supprimer")}">🗑️</button>`:""}</div><div>${esc(m.t)}</div>${pr?`<div class="prop">${TICO[pr.type]||"📜"} <b>${esc(pr.type)}</b> — ${esc(pr.note||"")}${pr.s==="open"&&m.to===myN()?`<div class="row"><button class="sm" onclick="propAns('${m.id}',1)">${t("✅ Accepter")}</button><button class="ghost sm" onclick="propAns('${m.id}',0)">${t("❌ Refuser")}</button></div>`:pr.s==="yes"?` <span class="tag">✅</span>`:pr.s==="no"?` <span class="tag">❌</span>`:""}</div>`:""}</div>`;
 }
+const myGroups=()=>(G.groups||[]).filter(g=>g.m.includes(myN()));
+const grpOf=id=>(G.groups||[]).find(g=>g.id===id);
+const ownedCount=nat=>names().filter(x=>own(x)===nat).length;
 function chatView(){
   ls.set(seenKey(),Date.now());
   if(!myN())return `<div class="card"><p class="mut">${t("Choisis d'abord une nation.")}</p></div>`;
-  const hs=humanNs().filter(n=>n!==myN()),all=nations().filter(n=>n!==myN()&&!hs.includes(n));
-  const opts=`<option value="*" ${CHAN==="*"?"selected":""}>${t("🌍 Public (toutes les nations)")}</option>${hs.length?`<optgroup label="${t("Joueurs")}">${hs.map(n=>`<option ${CHAN===n?"selected":""}>${esc(n)}</option>`).join("")}</optgroup>`:""}<optgroup label="${t("Nations dirigées par l'IA")}">${all.map(n=>`<option ${CHAN===n?"selected":""}>${esc(n)}</option>`).join("")}</optgroup>`;
-  const aiCh=CHAN!=="*"&&!humanNs().includes(CHAN),ms=chatMsgs();
-  return `<div class="card"><h2>${t("🗣️ Discussions")}</h2><select onchange="setChan(this.value)">${opts}</select>${aiCh?`<p class="mut small">${t("Nation non jouée : l'IA parle à sa place.")}</p>`:CHAN!=="*"?`<p class="mut small">${t("Message privé entre joueurs (masqué dans l'interface, mais enregistré dans la partie).")}</p>`:""}
-  <div id="chatbox" class="chatbox">${ms.map(chatBubble).join("")||`<p class="mut" style="text-align:center">${t("Aucun message. Lance la discussion !")}</p>`}${busy==="chat"||busy==="world"?`<div class="cb typing">…</div>`:""}</div>
+  if(CHAN.startsWith("g:")&&!grpOf(CHAN.slice(2)))CHAN="*";
+  const hs=humanNs().filter(n=>n!==myN()),all=nations().filter(n=>n!==myN()&&!hs.includes(n)),gs=myGroups();
+  const opts=`<option value="*" ${CHAN==="*"?"selected":""}>${t("🌍 Public (toutes les nations)")}</option>${gs.length?`<optgroup label="${t("Groupes")}">${gs.map(g=>`<option value="g:${esc(g.id)}" ${CHAN==="g:"+g.id?"selected":""}>👥 ${esc(g.name)}</option>`).join("")}</optgroup>`:""}${hs.length?`<optgroup label="${t("Joueurs")}">${hs.map(n=>`<option ${CHAN===n?"selected":""}>${esc(n)}</option>`).join("")}</optgroup>`:""}<optgroup label="${t("Nations dirigées par l'IA")}">${all.map(n=>`<option ${CHAN===n?"selected":""}>${esc(n)}</option>`).join("")}</optgroup>`;
+  const gr=CHAN.startsWith("g:")?grpOf(CHAN.slice(2)):null,aiCh=!gr&&CHAN!=="*"&&!humanNs().includes(CHAN),ms=chatMsgs();
+  const gm=D.gm||[],mem=nations().filter(n=>n!==myN()&&!gm.includes(n));
+  return `<div class="card"><h2>${t("🗣️ Discussions")}</h2><select onchange="setChan(this.value)">${opts}</select>${gr?`<p class="mut small">👥 ${t("Membres : {0}",esc(gr.m.join(", ")))} ${gr.by===user.uid||G.host===user.uid?`<button class="ghost sm" onclick="grpDel('${esc(gr.id)}')">🗑️ ${t("Supprimer le groupe")}</button>`:""}</p>`:aiCh?`<p class="mut small">${t("Nation non jouée : l'IA parle à sa place.")}</p>`:CHAN!=="*"?`<p class="mut small">${t("Message privé entre joueurs (masqué dans l'interface, mais enregistré dans la partie).")}</p>`:""}
+  <div id="chatbox" class="chatbox">${ms.map(chatBubble).join("")||`<div style="text-align:center">${ART.chat}<p class="mut">${t("Aucun message. Lance la discussion !")}</p></div>`}${busy==="chat"||busy==="world"?`<div class="cb typing">…</div>`:""}</div>
   <div class="row"><input id="cm" placeholder="${t("Écris un message…")}" value="${esc(D.cm||"")}" oninput="D.cm=this.value" onkeydown="if(event.key==='Enter')chatSend()"><button onclick="chatSend()" ${busy?"disabled":""}>${t("Envoyer")}</button></div>
-  ${CHAN==="*"?`<div class="row"><button class="ghost" onclick="askWorld()" ${busy?"disabled":""}>${t("🌐 Demander l'avis des nations")}</button></div>`:""}</div>`;
+  ${CHAN==="*"?`<div class="row"><button class="ghost" onclick="askWorld()" ${busy?"disabled":""}>${t("🌐 Demander l'avis des nations")}</button></div>`:""}
+  <details class="grp" ${D.gopen?"open":""} ontoggle="D.gopen=this.open"><summary>${t("➕ Nouveau groupe")}</summary>
+  <input placeholder="${t("Nom du groupe")}" value="${esc(D.gn||"")}" oninput="D.gn=this.value" style="margin-top:6px">
+  <div style="margin:6px 0">${gm.map(n=>`<span class="chip">${esc(n)} <a href="#" onclick="grpRm(this.dataset.n);return false" data-n="${esc(n)}">✕</a></span>`).join("")}</div>
+  <select onchange="grpAdd(this.value)"><option value="">${t("+ ajouter une nation…")}</option>${mem.map(n=>`<option>${esc(n)}</option>`).join("")}</select>
+  <div class="row"><button onclick="grpCreate()">${t("Créer le groupe")}</button></div></details></div>`;
 }
+window.grpAdd=n=>{if(!n)return;D.gm=[...new Set([...(D.gm||[]),n])].slice(0,7);D.gopen=true;side()};
+window.grpRm=n=>{D.gm=(D.gm||[]).filter(x=>x!==n);D.gopen=true;side()};
+window.grpCreate=async()=>{
+  const name=String(D.gn||"").trim().slice(0,30),mem=D.gm||[];
+  if(!name)return toast(t("Nom du groupe")+" ?");if(!mem.length)return toast(t("Ajoute au moins une nation au groupe."));
+  const g={id:"g"+Date.now().toString(36),name,m:[myN(),...mem],by:user.uid};
+  try{await runTransaction(db,async tx=>{const r=doc(db,"games",code),sn=await tx.get(r),gs=[...(sn.data().groups||[])];if(gs.length>=8)throw Error("8 max");tx.update(r,{groups:[...gs,g],...touch()})});D.gn="";D.gm=[];D.gopen=false;CHAN="g:"+g.id;toast(t("Groupe créé ✓"));side()}catch(e){toast("⚠️ "+(e.message||e))}
+};
+window.grpDel=async id=>{
+  try{await runTransaction(db,async tx=>{const r=doc(db,"games",code),sn=await tx.get(r),d=sn.data(),g=(d.groups||[]).find(x=>x.id===id);if(!g||(g.by!==user.uid&&d.host!==user.uid))throw Error("?");tx.update(r,{groups:(d.groups||[]).filter(x=>x.id!==id),chat:(d.chat||[]).filter(m=>m.to!=="g:"+id),...touch()})});CHAN="*";side()}catch(e){toast("⚠️ "+(e.message||e))}
+};
+async function aiGroupReply(g,txt){
+  const ai=g.m.filter(n=>!humanNs().includes(n));if(!ai.length){side();return}
+  busy="chat";side();
+  try{
+    const hist=chatMsgs().slice(-8).map(m=>m.n+" : "+m.t).join("\n");
+    const r=await ask(`Groupe de discussion « ${g.name} » entre les nations : ${g.m.join(", ")}. Date : ${dateStr(G)}. Contexte : ${G.context}. ${G.mem?"Mémoire : "+G.mem+". ":""}Messages récents :\n${hist}\nNouveau message de ${myN()} : « ${txt} »\nFais répondre ${ai.slice(0,4).join(", ")} (nations dirigées par l'IA ; chacune 1 à 3 phrases, selon ses intérêts, ses alliances et ses rancunes ; elles peuvent s'accorder, se contredire ou proposer une action commune). Écris en ${LANGN()}. Réponds UNIQUEMENT en JSON : {"replies":[{"n":"nation","t":"texte"}]}`);
+    const list=(Array.isArray(r.replies)?r.replies:[]).filter(x=>x&&ai.includes(x.n)&&x.t).slice(0,4);
+    if(list.length)await addChat(list.map((x,k)=>({u:"ai",n:x.n,to:"g:"+g.id,t:String(x.t).slice(0,500),ts:Date.now()+k,ai:1})));
+  }catch(e){toast("⚠️ "+e.message,9000)}
+  busy="";side();
+}
+window.liberate=async n=>{
+  if(!G||!n)return;const o=own(n);if(o===n)return;
+  if(!(o===myN()||G.host===user.uid))return;
+  if(!confirm(t("Rendre {0} indépendant ?",n)))return;
+  try{
+    await runTransaction(db,async tx=>{const r=doc(db,"games",code),sn=await tx.get(r),d=sn.data(),ow=J(d.ownersJson||"{}",{});if(!ow[n])throw Error(t("Ce territoire est déjà indépendant."));delete ow[n];tx.update(r,{ownersJson:JSON.stringify(ow),chat:[...(d.chat||[]),{id:"l"+Date.now().toString(36),u:"ai",n:o,to:"*",t:t("{0} a rendu son indépendance à {1}.",o,n),ts:Date.now(),ai:1}].slice(-120),...touch()})});
+    toast(t("🕊️ {0} est indépendant : un joueur peut maintenant le prendre.",n));SEL="";showSel();side();
+  }catch(e){toast("⚠️ "+(e.message||e))}
+};
 window.setChan=v=>{CHAN=v;D.cm="";side()};
 window.chatSend=async()=>{
   const txt=String(D.cm||"").trim().slice(0,500),mN=myN();if(!txt||busy)return;if(!mN)return toast(t("Choisis d'abord une nation."));
   D.cm="";
   try{await addChat([{u:user.uid,n:mN,to:CHAN,t:txt,ts:Date.now()}])}catch(e){return toast("⚠️ "+(e.message||e))}
-  if(CHAN!=="*"&&!humanNs().includes(CHAN))await aiReply(CHAN,txt);else side();
+  if(CHAN.startsWith("g:")){const g=grpOf(CHAN.slice(2));if(g)await aiGroupReply(g,txt);else side()}else if(CHAN!=="*"&&!humanNs().includes(CHAN))await aiReply(CHAN,txt);else side();
 };
 async function aiReply(nat,txt){
   busy="chat";side();
@@ -1024,6 +1130,101 @@ window.exportLog=()=>{
 addEventListener("offline",()=>toast(t("📴 Hors ligne : tes changements seront envoyés au retour du réseau."),9000));
 addEventListener("online",()=>toast(t("🌐 De retour en ligne.")));
 
+
+/* ---------- Couleurs usuelles des pays, noms sur la carte, forme et animations ---------- */
+const NATCOL={"France": "#2b5fd9", "United States of America": "#1f3f99", "Germany": "#4a4a52", "Spain": "#f4c20d", "Belgium": "#ffd23f", "Italy": "#2e9e57", "United Kingdom": "#d62839", "Russia": "#b3392f", "China": "#e0362c", "Japan": "#e8505b", "India": "#ff9f1c", "Brazil": "#2fb25a", "Canada": "#ff5d5d", "Australia": "#f2a65a", "Mexico": "#1b7f4b", "Argentina": "#74b9ff", "Netherlands": "#ff7b00", "Portugal": "#0b7a3b", "Poland": "#e63950", "Sweden": "#2f7fd1", "Norway": "#c1121f", "Finland": "#4a78c2", "Denmark": "#e5383b", "Switzerland": "#d90429", "Austria": "#ef476f", "Ireland": "#3bb273", "Greece": "#118ab2", "Turkey": "#c1121f", "Egypt": "#d4a017", "Saudi Arabia": "#1b9e5a", "Iran": "#2a9d4b", "Iraq": "#8d6e63", "Israel": "#3d6cff", "Ukraine": "#3f88f5", "South Africa": "#2d936c", "Nigeria": "#20a56a", "Morocco": "#c0392b", "Algeria": "#2e9e6b", "Kenya": "#3f7d58", "Ethiopia": "#e9c46a", "Indonesia": "#e63946", "Pakistan": "#2e7d32", "Bangladesh": "#2a9d8f", "Vietnam": "#d32f2f", "Thailand": "#5b6ee1", "Philippines": "#3a7bd5", "South Korea": "#5e8bff", "North Korea": "#b23a48", "Kazakhstan": "#4cc9f0", "Colombia": "#f2c744", "Venezuela": "#e9b44c", "Chile": "#c8553d", "Peru": "#d9534f", "New Zealand": "#2b3a67", "Romania": "#e9c46a", "Hungary": "#5f8d4e", "Czechia": "#3a5bb8", "Slovakia": "#5a7fc0", "Bulgaria": "#4c956c", "Serbia": "#b5446e", "Croatia": "#e5383b", "Belarus": "#a7c957", "Lithuania": "#d9a441", "Latvia": "#a4343a", "Estonia": "#4895ef", "Iceland": "#4f9db8", "Cuba": "#2a6fdb", "Libya": "#3c8d40", "Sudan": "#a0522d", "Tunisia": "#d64550", "Syria": "#9a6b4f", "Jordan": "#7a8f3c", "Lebanon": "#3d9970", "Afghanistan": "#7a6a3a", "Myanmar": "#c9a227", "Malaysia": "#2d5fa8", "Mongolia": "#4a8fe7", "Taiwan": "#3b82f6", "Ghana": "#d9a406", "Tanzania": "#2b9348", "Angola": "#c0392b", "Mozambique": "#5aa469", "Dem. Rep. Congo": "#2f9fd6", "Cameroon": "#3a9d5d", "Ivory Coast": "#f08a24", "Senegal": "#4caf50", "Ecuador": "#e8c547", "Bolivia": "#6a994e", "Paraguay": "#c44d58", "Uruguay": "#6fa8dc", "Slovenia": "#4f7cff", "Bosnia and Herz.": "#5b6dc0", "Albania": "#c1121f", "North Macedonia": "#e09f3e", "Luxembourg": "#3fa7d6", "Cyprus": "#c9a66b", "Georgia": "#b5179e", "Armenia": "#e76f51", "Azerbaijan": "#2a9d8f", "Uzbekistan": "#3a86a8", "Nepal": "#c1366b", "Sri Lanka": "#e9a23b", "Cambodia": "#c1272d", "Laos": "#c0392b", "Yemen": "#7d5a50", "Oman": "#a33b3b", "United Arab Emirates": "#2e8b57", "Qatar": "#8d3b5f", "Kuwait": "#3b8a5a"};
+const HISTCOL={"URSS": "#b3261e", "Empire britannique": "#d62839", "Troisième Reich": "#4a4a52", "Allemagne nazie": "#4a4a52", "Empire ottoman": "#2e9e57", "Empire allemand": "#5a5a63", "Empire russe": "#8c4a2f", "Empire austro-hongrois": "#c9a227", "Empire romain": "#8e2c48", "Empire français": "#2b5fd9", "Empire colonial français": "#2b5fd9", "Empire japonais": "#e8505b"};
+const CONTH={"Europe": [210, 235, 190, 255, 225], "Africa": [28, 40, 95, 150, 18], "Asia": [8, 24, 340, 290, 45], "North America": [205, 190, 220, 175], "South America": [100, 125, 75, 150], "Oceania": [170, 185, 200], "Seven seas (open ocean)": [200]};
+function natColor(n){
+  if(NATCOL[n])return NATCOL[n];if(HISTCOL[n])return HISTCOL[n];
+  const P=FP[n],hs=P&&CONTH[P.cont];if(!hs)return hue(n);
+  let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;
+  return `hsl(${hs[h%hs.length]+(h>>3)%14},52%,${46+(h>>5)%8}%)`;
+}
+function labelInfo(f){
+  const g=f.geometry;if(!g)return null;
+  const polys=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+  let best=null,ba=0;
+  for(const pg of polys){const r=pg[0];if(!r||r.length<4)continue;let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]+r[i][0])*(r[j][1]-r[i][1]);a=Math.abs(a/2);if(a>ba){ba=a;best=r}}
+  if(!best)return null;
+  let mx=0,my=0;for(const p of best){mx+=p[0];my+=p[1]}mx/=best.length;my/=best.length;
+  let cx=0,cy=0,A=0;
+  for(let i=0,j=best.length-1;i<best.length;j=i++){const k=best[j][0]*best[i][1]-best[i][0]*best[j][1];cx+=(best[j][0]+best[i][0])*k;cy+=(best[j][1]+best[i][1])*k;A+=k}
+  A/=2;if(Math.abs(A)>1e-9){cx/=6*A;cy/=6*A}else{cx=mx;cy=my}
+  if(!Number.isFinite(cx)||!Number.isFinite(cy)){cx=mx;cy=my}
+  const co=Math.max(.2,Math.cos(my*Math.PI/180));
+  let sxx=0,syy=0,sxy=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const p of best){const x=(p[0]-mx)*co,y=p[1]-my;sxx+=x*x;syy+=y*y;sxy+=x*y;x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+  const n=best.length;sxx/=n;syy/=n;sxy/=n;
+  const tr=sxx+syy,det=sxx*syy-sxy*sxy,disc=Math.sqrt(Math.max(0,tr*tr/4-det)),l1=tr/2+disc,l2=Math.max(1e-9,tr/2-disc);
+  let ang=-0.5*Math.atan2(2*sxy,sxx-syy)*180/Math.PI;
+  if(ang>90)ang-=180;if(ang<-90)ang+=180;
+  return{lat:cy,lng:cx,w:(x1-x0)*co,h:y1-y0,el:Math.sqrt(l1/l2),ang:Math.max(-70,Math.min(70,ang))};
+}
+let LAB=null,LABM={},lsig="",BASES=null;
+const LIGHT=new Set(["parch","desert","aurora","blanc"]);
+const baseTone=nm=>{document.documentElement.dataset.base=/Clair|Rues|Relief/.test(nm)?"light":"dark"};
+baseTone(LIGHT.has(TH)?"Clair":"Sombre");
+function updLabels(force){
+  if(!LM||custom()||!MO.nm||!feats.length){if(LAB){LAB.clearLayers();LABM={}}return}
+  if(!LAB)LAB=L.layerGroup().addTo(LM);
+  if(force){LAB.clearLayers();LABM={}}
+  const z=LM.getZoom(),sc=256*Math.pow(2,z)/360,bd=LM.getBounds().pad(.3),want={};
+  for(const f of feats){
+    const p=f.properties,I=p.lab;if(!I)continue;
+    const nm=p.n,o=own(nm),span=(I.el>1.8?Math.max(I.w,I.h):I.w)*sc,fs=Math.min(18,span/(Math.max(4,nm.length)*.6))*MO.ls;
+    if(fs<7.5)continue;
+    for(const off of[-360,0,360]){
+      const ll=[I.lat,I.lng+off];if(!bd.contains(ll))continue;
+      const key=nm+"|"+off;want[key]=1;
+      if(!LABM[key]){
+        const ang=I.el>1.8?I.ang:0;
+        const html=`<div class="nl" style="font-size:${fs.toFixed(1)}px;transform:translate(-50%,-50%) rotate(${ang.toFixed(0)}deg)"><span>${esc(nm)}</span>${o!==nm?`<i>⚑ ${esc(o)}</i>`:""}</div>`;
+        LABM[key]=L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:"nlw",html,iconSize:[0,0]})}).addTo(LAB);
+      }
+    }
+  }
+  for(const k in LABM)if(!want[k]){LAB.removeLayer(LABM[k]);delete LABM[k]}
+}
+window.retryWorld=async()=>{feats=[];try{await loadWorld();drawMap()}catch(e){toast("⚠️ "+(e.message||e))}};
+function applyMapH(){const b=$("#mapbox");if(!b)return;if(MO.h>0){b.dataset.h="1";b.style.setProperty("--mh",MO.h)}else{delete b.dataset.h;b.style.removeProperty("--mh")}}
+applyMapH();
+let SHAPE=ls.get("shape")||"round",FX=ls.get("fx")||(((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2)?"low":"full");
+document.documentElement.dataset.shape=SHAPE;document.documentElement.dataset.fx=FX;
+window.setShape=v=>{SHAPE=v;ls.set("shape",v);document.documentElement.dataset.shape=v;side()};
+window.setFx=v=>{FX=v;ls.set("fx",v);document.documentElement.dataset.fx=v;side()};
+window.toggleKey=()=>{const k=$("#ky");if(k)k.type=k.type==="password"?"text":"password"};
+
+
+/* ---------- Estimation du stockage Firebase (offre gratuite) ---------- */
+const kbTxt=n=>n>=1048576?(n/1048576).toFixed(2)+" "+t("Mo"):(n/1024).toFixed(1)+" "+t("Ko");
+const szOf=o=>{try{return new Blob([JSON.stringify(o)]).size}catch(e){return JSON.stringify(o).length}};
+function storCard(){
+  const games=MINE.map(g=>({n:g.name||"…",c:g.c,sz:szOf(g)})),tot=games.reduce((a,x)=>a+x.sz,0),avg=games.length?tot/games.length:80000;
+  const P=Math.max(1,+(D.sp||10)),N=Math.max(1,+(D.sg||10)),T=Math.max(1,+(D.st||4));
+  const wGame=T*(P*6+2),rGame=wGame*P+P*6,GIB=1073741824;
+  const need={st:N*avg,w:N*wGame,r:N*rGame},lim={st:GIB,w:20000,r:50000};
+  const maxN={st:Math.floor(GIB/avg),w:Math.floor(20000/wGame),r:Math.floor(50000/rGame)};
+  const v=k=>need[k]/lim[k]<.6?"✅":need[k]/lim[k]<1?"⚠️":"❌";
+  const parts=G?[["log",szOf(G.log||[])],["chat",szOf(G.chat||[])],["players",szOf(G.players||{})],["map",String(G.mapJson||"").length]]:[];
+  return `<div class="card"><div style="text-align:center">${ART.folder}</div><h2>${t("📊 Stockage")}</h2><p class="mut">${t("Estimation de l'utilisation de Firebase (offre gratuite Spark : 1 Gio stockés, 20 000 écritures et 50 000 lectures par jour).")}</p>
+  <p>${G?t("Taille de la partie ouverte : {0}",kbTxt(szOf(G)))+" <span class=\"mut small\">("+parts.map(x=>x[0]+" "+kbTxt(x[1])).join(", ")+")</span>":""}</p>
+  <p>${t("Tes parties : {0} au total.",kbTxt(tot))}</p>
+  <div class="row"><div><label>${t("Parties actives")}</label><input type="number" min="1" value="${N}" onchange="D.sg=this.value;side()"></div><div><label>${t("Joueurs par partie")}</label><input type="number" min="1" value="${P}" onchange="D.sp=this.value;side()"></div><div><label>${t("Tours par jour et par partie")}</label><input type="number" min="1" value="${T}" onchange="D.st=this.value;side()"></div></div>
+  <table class="stt"><tr><th></th><th>${t("Besoin")}</th><th>${t("Limite")}</th><th>${t("Parties max")}</th></tr>
+  <tr><td>${v("st")} ${t("Stockage")}</td><td>${kbTxt(need.st)}</td><td>1 Gio</td><td>${maxN.st}</td></tr>
+  <tr><td>${v("w")} ${t("Écritures / jour")}</td><td>${need.w}</td><td>20 000</td><td>${maxN.w}</td></tr>
+  <tr><td>${v("r")} ${t("Lectures / jour")}</td><td>${need.r}</td><td>50 000</td><td>${maxN.r}</td></tr></table>
+  <p class="mut small">${t("Hypothèses : 6 écritures par joueur et par tour, et chaque écriture relue par chaque joueur de la partie. Vérifie l'usage réel dans la console Firebase > Usage.")}</p>
+  <div class="row">${G&&G.host===user.uid?`<button class="ghost" onclick="compactG()">🧹 ${t("Compacter la partie")}</button>`:""}<button class="ghost" onclick="nav('storage')">${t("Fermer")}</button></div></div>`;
+}
+window.compactG=async()=>{
+  if(!G||G.host!==user.uid)return toast(t("Seul l'hôte peut compacter la partie."));
+  try{await runTransaction(db,async tx=>{const r=doc(db,"games",code),sn=await tx.get(r),d=sn.data(),n=(d.log||[]).length;
+    const lg=(d.log||[]).map((l,i)=>i>=n-6?l:JSON.parse(JSON.stringify({titre:l.titre,recit:l.recit,year:l.year,date:l.date,edited:l.edited,chg:l.chg,evenements:(l.evenements||[]).map(e=>({nation:e.nation,texte:e.texte,ic:e.ic,lat:e.lat,lng:e.lng,x:e.x,y:e.y})),edu:l.edu?{dates:l.edu.dates}:undefined})));
+    tx.update(r,{log:lg,chat:(d.chat||[]).slice(-60),...touch()})});toast(t("Partie compactée ✓"))}catch(e){toast("⚠️ "+(e.message||e))}
+};
+
 function bar0(){$("#bar").innerHTML=`<div class="logo">${LOGO}<b>Cap Historica</b></div>`+(user?`<div><span class="chip">${esc(PSEUDO||"…")}</span> <button class="ghost" onclick="cfg()">⚙️</button> <button class="ghost" onclick="out()">⎋</button></div>`:`<div><select onchange="setLang(this.value)" style="width:auto">${LN.map((l,i)=>`<option value="${l[0]}" ${i===LI?"selected":""}>${l[1]}</option>`).join("")}</select></div>`)}
 function loginCard(){
   return `<div class="card hero">${ART.hero}<h2>${t("Dirige une nation. Réécris l'histoire.")}</h2><p class="mut">${t("Géopolitique multijoueur propulsée par l'IA : vraie carte du monde ou mondes inventés, scénarios historiques, mode éducatif, parties sauvegardées.")}</p>
@@ -1035,11 +1236,11 @@ function loginCard(){
 }
 function settings(){
   const P=AI.prov,fr=id=>PROV[P].free||/:free$/.test(id),Ls=[...new Set([mdl(),...(AI.lists[P]||[]),...PROV[P].def])];
-  return `<div class="card"><h2>${t("⚙️ Réglages")}</h2>
+  return `<div class="card"><h2>${t("⚙️ Réglages")}</h2><h3 class="sec">🎨 ${t("Apparence")}</h3>
   <div class="row"><div style="flex:1"><label>${t("Langue")}</label><select onchange="setLang(this.value)">${LN.map((l,i)=>`<option value="${l[0]}" ${i===LI?"selected":""}>${l[1]}</option>`).join("")}</select></div><div style="flex:1"><label>${t("Thème")}</label><select onchange="setTheme(this.value)">${THEMES.map(x=>[x[0],x[1]+" "+t(x[2])]).map(([k,l])=>`<option value="${k}" ${k===TH?"selected":""}>${l}</option>`).join("")}</select></div></div>
-  <label>${t("Pseudo (seul nom visible par les autres)")}</label><input id="ps" maxlength="20" value="${esc(PSEUDO)}">
-  <label>${t("Fournisseur d'IA")}</label><select id="pv" onchange="chProv(this.value)">${Object.entries(PROV).map(([k,v])=>`<option value="${k}" ${k===P?"selected":""}>${v.n}</option>`).join("")}</select>
-  <label>${t("Clé API")} <a href="${PROV[P].k}" target="_blank" rel="noopener">(${t("obtenir une clé")})</a></label><input id="ky" type="password" autocomplete="off" value="${esc(AI.keys[P]||"")}">
+  <div class="row"><div style="flex:1"><label>${t("Forme")}</label><select onchange="setShape(this.value)"><option value="round" ${SHAPE==="round"?"selected":""}>${t("Arrondie")}</option><option value="square" ${SHAPE==="square"?"selected":""}>${t("Rectangle")}</option></select></div><div style="flex:1"><label>${t("Animations")}</label><select onchange="setFx(this.value)">${[["full","Complètes"],["low","Réduites"],["none","Aucune"]].map(([k,l])=>`<option value="${k}" ${FX===k?"selected":""}>${t(l)}</option>`).join("")}</select></div></div><h3 class="sec">👤 ${t("Profil")}</h3><label>${t("Pseudo (seul nom visible par les autres)")}</label><input id="ps" maxlength="20" value="${esc(PSEUDO)}">
+  <h3 class="sec">🤖 ${t("Intelligence artificielle")}</h3><label>${t("Fournisseur d'IA")}</label><select id="pv" onchange="chProv(this.value)">${Object.entries(PROV).map(([k,v])=>`<option value="${k}" ${k===P?"selected":""}>${v.n}</option>`).join("")}</select>
+  <label>${t("Clé API")}</label><div class="keyrow"><input id="ky" type="password" autocomplete="off" placeholder="••••••••" value="${esc(AI.keys[P]||"")}"><button type="button" class="ghost" onclick="toggleKey()" aria-label="👁">👁</button><a class="btnlink" href="${PROV[P].k}" target="_blank" rel="noopener">🔑 ${t("obtenir une clé")}</a></div>
   <label>${t("Modèle")}</label><div class="row"><select id="md">${Ls.map(o=>`<option value="${esc(o)}" ${o===mdl()?"selected":""}>${fr(o)?"🆓 ":""}${esc(o)}</option>`).join("")}</select><button class="ghost" onclick="loadModels()" ${busy?"disabled":""}>${t("↻ Charger mes modèles")}</button></div>
   <div class="row"><button class="ghost" onclick="testAI()" ${busy?"disabled":""}>${busy==="t"?"…":t("🧪 Tester l'IA")}</button></div>
   <p class="mut small">${t("Tes clés restent dans ce navigateur et ne sont jamais envoyées aux autres joueurs. 🆓 = quota gratuit.")}</p>
@@ -1056,7 +1257,7 @@ function mapCard(){
   <label>${t("Mode d'affichage")}</label><select onchange="setMO('mode',this.value)">${modes.map(([k,l])=>`<option value="${k}" ${MO.mode===k?"selected":""}>${t(l)}</option>`).join("")}</select>
   <label>${t("Opacité des couleurs")} (${MO.op}%)</label><input type="range" min="10" max="90" value="${MO.op}" onchange="setMO('op',+this.value)">
   <label><input type="checkbox" ${MO.bd?"checked":""} onchange="setMO('bd',this.checked?1:0)"> ${t("Frontières")}</label>
-  <p class="mut small">${t("Fonds de carte, villes et noms : bouton en haut à gauche de la carte. La carte se prolonge à l'infini dans toutes les directions.")}</p>
+  <label>${t("Taille de la carte")} (${MO.h?MO.h+"%":t("Auto")})</label><input type="range" min="0" max="90" step="5" value="${MO.h}" onchange="setMO('h',+this.value)"><label><input type="checkbox" ${MO.nm?"checked":""} onchange="setMO('nm',this.checked?1:0)"> ${t("Noms des pays sur la carte")}</label><label>${t("Taille des noms")} (×${MO.ls})</label><input type="range" min="0.6" max="1.6" step="0.1" value="${MO.ls}" onchange="setMO('ls',+this.value)"><button class="ghost" onclick="eb()">⤢ ${t("Plein écran avec panneau")}</button><p class="mut small">${t("Fonds de carte, villes et noms : bouton en haut à gauche de la carte. La carte se prolonge à l'infini dans toutes les directions.")}</p>
   <button class="ghost" onclick="mo()">${t("Fermer")}</button></div>`;
 }
 function readCfg(){const p=$("#ps"),v=$("#pv"),k=$("#ky"),m=$("#md");if(p)PSEUDO=p.value.replace(/[<>]/g,"").trim().slice(0,20);if(v&&PROV[v.value])AI.prov=v.value;if(k)AI.keys[AI.prov]=k.value.trim();if(m&&m.value)AI.models[AI.prov]=m.value}
@@ -1092,7 +1293,7 @@ function lobby(){
   <div class="card"><h2>${t("📜 Contexte historique")}</h2><textarea placeholder="${t("Contexte (ou laisse l'IA l'écrire et redessiner les frontières de l'époque)")}" oninput="LF.ctx=this.value">${esc(LF.ctx)}</textarea>
   <p><button class="ghost" onclick="scen()" ${busy?"disabled":""}>${busy==="scen"?t("L'IA écrit…"):t("✨ Générer le contexte")}</button></p></div>
   <button class="big" onclick="create()" ${busy?"disabled":""}>${t("🚀 Créer la partie")}</button>`;
-  return `<div class="tabs">${tabs}</div>${b}`;
+  return `<div class="tabs">${tabs}</div><div style="text-align:center">${ARTL[T]||""}</div>${b}`;
 }
 function learn(){
   const log=G.log||[],last=[...log].reverse().find(l=>l.edu),ed=last&&last.edu,sc=me()&&me().sc||0;
@@ -1127,7 +1328,7 @@ function game(){
   else if(TAB==="log"){
     b=`${notebook()}<p class="mut small">${t("Chaque paragraphe terminé arrive dans la chronique : l'hôte peut le modifier (✏️), et l'IA reprend le dernier paragraphe modifié au tour suivant.")}</p><div class="card"><h2>${t("📖 Contexte")}</h2><p class="mut">${esc(G.context)}</p></div><div class="card"><h2>${t("📜 Chronique")}</h2><button class="ghost sm" onclick="exportLog()">${t("⬇ Exporter la chronique")}</button><div class="row"><input placeholder="🔎" value="${esc(D.lf||"")}" onchange="D.lf=this.value;side()"><label style="margin:0"><input type="checkbox" ${D.lm?"checked":""} onchange="D.lm=this.checked;side()"> ${t("Ma nation")}</label></div>${(G.log||[]).map((l,i)=>[l,i]).reverse().filter(([l])=>logOk(l)).map(([l,i])=>`${D.ed===i?editForm(l,i):`<div class="ev${i===(G.log||[]).length-1?" new":""}"><b>${esc(l.titre)}</b> <span class="mut">(${esc(l.date||l.year)}${l.edited?" ✏️":""})</span> <button class="ghost sm" onclick="cineStart(${i})">🎬</button> <button class="ghost sm" onclick="speakLog(${i})">🔊</button> <button class="ghost sm" onclick="pinLog(${i})">📌</button>${G.host===user.uid?` <button class="ghost sm" onclick="editLog(${i})">✏️</button> <button class="ghost sm" onclick="delLog(${i})">🗑️</button>`:""}<p>${esc(l.recit)}</p>`}${(l.evenements||[]).map(e=>`<span class="tag">${esc(e.ic||"")} ${esc(e.nation)} : ${esc(e.texte)}</span>`).join("")}</div>`).join("")||`<div style="text-align:center">${ART.scroll}<p class="mut">${t("Rien pour l'instant. Joue un tour pour écrire l'histoire.")}</p></div>`}</div>`;
   }else{
-    b=`<div class="card"><h2>${t("👥 Joueurs")} (${P.length}/${G.maxPlayers||8})</h2>${P.map(([id,p])=>`<div class="row"><span><span>${p.seen&&Date.now()-p.seen<100000?"🟢":"⚪"}</span> <span class="sw" style="background:${p.nation?colorOf(own(p.nation)):"#555"}"></span>${esc(p.name)} — ${esc(p.nation||"…")} ${p.nation?(p.rt===G.turn?"✅":"⏳"):""}${id===G.host?" 👑":""}${G.edu?` · ${p.sc||0} ⭐`:""}${id===user.uid?" ("+t("toi")+")":""}</span>${host&&id!==user.uid?`<button class="ghost" data-id="${esc(id)}" onclick="kick(this.dataset.id)">${t("Exclure")}</button>`:""}</div>`).join("")}</div>
+    b=`<div class="card"><h2>${t("👥 Joueurs")} (${P.length}/${G.maxPlayers||8})</h2>${P.map(([id,p])=>`<div class="row"><span><span>${p.seen&&Date.now()-p.seen<100000?"🟢":"⚪"}</span> <span class="sw" style="background:${p.nation?colorOf(own(p.nation)):"#555"}"></span>${esc(p.name)} — ${esc(p.nation||"…")}${p.nation?` · 🗺️ ${ownedCount(p.nation)}`:""} ${p.nation?(p.rt===G.turn?"✅":"⏳"):""}${id===G.host?" 👑":""}${G.edu?` · ${p.sc||0} ⭐`:""}${id===user.uid?" ("+t("toi")+")":""}</span>${host&&id!==user.uid?`<button class="ghost" data-id="${esc(id)}" onclick="kick(this.dataset.id)">${t("Exclure")}</button>`:""}</div>`).join("")}</div>
     ${(G.trt||[]).length?`<div class="card"><h2>${t("Diplomatie")}</h2>${G.trt.map(x=>`<div>${({alliance:"🤝",guerre:"⚔️",paix:"🕊️",embargo:"🚫",commerce:"💱"})[x.type]||"•"} <b>${esc(x.a)}</b> ↔ <b>${esc(x.b)}</b> <span class="mut">${esc(x.note)}</span></div>`).join("")}</div>`:""}
     <div class="card"><h2>🔗</h2><p class="mut">${t("Code de la partie")} : <b>${esc(code)}</b></p><div class="row"><button onclick="copyLink()">${t("📋 Copier le lien")}</button><button class="ghost" onclick="exportG()">${t("💾 Exporter")}</button><button class="ghost" onclick="leaveG()">${t("Quitter")}</button>${host?`<button class="ghost" onclick="delG()">${t("🗑️ Supprimer")}</button>`:""}</div></div>
     ${host?`<div class="card"><h2>${t("Paramètres")}</h2><label>${t("Nom de la partie")}</label><input maxlength="40" value="${esc(G.name||"")}" onchange="setParam('name',this.value)">
@@ -1138,7 +1339,7 @@ function game(){
   }
   const TB=[["play",t("🎮 Jouer")],["adv",t("🧠 Conseiller")],["chat",t("🗣️ Discussions")+(unreadN()?" ("+unreadN()+")":"")],...(G.edu?[["learn",t("🎓 Apprendre")]]:[]),["log",t("📜 Chronique")],["ppl",t("👥 Joueurs")]];
   return `${idle>=7?`<div class="warn">${t("⚠️ Inactive depuis {0} jours. Sans activité, elle sera supprimée automatiquement après 14 jours. Veux-tu la garder ?",idle)} <button class="ghost" onclick="keepG()">${t("Garder")}</button></div>`:""}
-  <div class="card head"><span class="era">${eraIcon(G.year)}</span><b>${esc(G.name||"…")}</b>${G.edu?" 🎓":""}<span>· ${esc(dateStr(G))} · ${t("Tour")} ${esc(G.turn)}</span><span class="tag">${t(G.diff)}</span><span class="tag">⏱ ${stepLbl(G.step||12)}</span>${G.dl?`<span class="tag" id="dlt">${dlTxt()}</span>`:""}</div>
+  <div class="eraban">${eraArt(G.year)}</div><div class="card head"><span class="era">${eraIcon(G.year)}</span><b>${esc(G.name||"…")}</b>${G.edu?" 🎓":""}<span>· ${esc(dateStr(G))} · ${t("Tour")} ${esc(G.turn)}</span><span class="tag">${t(G.diff)}</span><span class="tag">⏱ ${stepLbl(G.step||12)}</span>${G.dl?`<span class="tag" id="dlt">${dlTxt()}</span>`:""}</div>
   <div class="tabs">${TB.map(([k,l])=>`<button class="${TAB===k?"on":""}" onclick="tab('${k}')">${l}</button>`).join("")}</div>`+b;
 }
 
@@ -1181,9 +1382,9 @@ window.reloadU=async()=>{try{await user.reload();user=auth.currentUser;side()}ca
 window.out=()=>{stop();MINE=[];signOut(auth)};
 window.cfg=()=>{cfgOpen=!cfgOpen;side()};
 window.setLang=l=>{ls.set("lang",l);location.reload()};
-window.setTheme=v=>{TH=v;ls.set("th",v);document.documentElement.dataset.th=v;const mt_=document.querySelector("meta[name=theme-color]");if(mt_)mt_.content=(THEMES.find(x=>x[0]===v)||[])[3]||"#07131f";side()};
+window.setTheme=v=>{TH=v;ls.set("th",v);document.documentElement.dataset.th=v;const mt_=document.querySelector("meta[name=theme-color]");if(mt_)mt_.content=(THEMES.find(x=>x[0]===v)||[])[3]||"#07131f";if(LM&&BASES&&!ls.get("basePref")){const nb=LIGHT.has(v)?"🗺️ Clair":"🌑 Sombre";Object.values(BASES).forEach(b=>{if(LM.hasLayer(b))LM.removeLayer(b)});BASES[nb].addTo(LM);baseTone(nb)}else if(!ls.get("basePref"))baseTone(LIGHT.has(v)?"Clair":"Sombre");side()};
 window.setNar=(k,v)=>{NAR[k]=v;ls.set("nar",JSON.stringify(NAR));if(k==="on"&&!v)stopSpeak()};
-window.setMO=(k,v)=>{MO[k]=v;ls.set("mo",JSON.stringify(MO));osig="";colorMap();side()};
+window.setMO=(k,v)=>{MO[k]=v;ls.set("mo",JSON.stringify(MO));osig="";if(k==="h"){applyMapH();setTimeout(refit,80)}colorMap();if(k==="nm"||k==="ls")updLabels(true);side()};
 window.chProv=p=>{readCfg();AI.prov=p;side()};
 window.tab=x=>{TAB=x;side()};
 window.mt=x=>{LF.menu=x;side()};
@@ -1354,7 +1555,7 @@ const orderTxt=()=>acts().map(x=>x.trim()).filter(Boolean).join(DELIM).slice(0,3
 const dirty=()=>orderTxt()!==srvOrders();
 const stLbl=()=>dirty()?"● "+t("non enregistré"):"💾 "+t("enregistré");
 function actPersist(){ls.set(draftKey(),JSON.stringify(acts()))}
-function actAuto(){clearTimeout(D.at);D.at=setTimeout(()=>{if(G&&me()&&me().nation&&me().rt!==G.turn&&dirty())window.saveO(true)},1800)}
+function actAuto(){clearTimeout(D.at);D.at=setTimeout(()=>{if(G&&me()&&me().nation&&me().rt!==G.turn&&dirty())window.saveO(true)},3500)}
 window.actSet=(i,v)=>{const a=acts().slice();a[i]=v;D.acts=a;actPersist();actAuto();const st=$("#acst");if(st)st.textContent=stLbl()};
 window.actAdd=txt=>{const a=acts().slice();if(a.length>=8)return;if(txt&&!String(a[a.length-1]).trim())a[a.length-1]=txt;else a.push(txt||"");D.acts=a;actPersist();side()};
 window.actTpl=k=>window.actAdd(t(TPLS[k][2]));
